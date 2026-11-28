@@ -892,7 +892,8 @@ var YT_NOCC = '&cc_load_policy=0&iv_load_policy=3&enablejsapi=1&origin=' + encod
   videos.remote.forEach(function(v){ v.where = v.where || 'Remote'; });
   var all = videos.field.concat(videos.remote, extra);
   function pick(keys){ return keys.map(function(k){ var f = all.filter(function(v){ return v.headline.indexOf(k) > -1; })[0]; return f; }).filter(Boolean); }
-  renderGrid('endurance-grid', pick(["Appalachian Trail","Greatest Comeback","Last Runner","Record-Breaking: 2 Women","11-Year-Old Amputee"]));
+  all.push({ headline: "Once Unable to Walk, She's Now Running the New York City Marathon", role: "Producer, Editor", views: "", award: "", thumb: "/img/thumbs/shaunta-mae.jpg", link: "https://www.instagram.com/reels/DfKia7Kki5X/" });
+  renderGrid('endurance-grid', pick(["Appalachian Trail","Greatest Comeback","Once Unable to Walk","Last Runner","Record-Breaking: 2 Women","11-Year-Old Amputee"]));
   renderGrid('outdoors-grid', pick(["Chris Cooper","Ali Truwit","Black-Owned Coffee","Black Skydiver","All Bodies on Bikes","Trans and Nonbinary","Indigenous Basketball","National Park Rangers","High Diving","Ultra-Rare Dwarfism"]));
   var dodo = [
     { headline: "Squirrel's Been Visiting Her Human Mom for Almost a Decade", role: "Producer, Editor", views: "79M Views", award: "", thumb: "/img/thumbs/dodo-squirrel.jpg", link: "https://www.facebook.com/watch/?v=1695205090560470" },
