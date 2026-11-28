@@ -528,6 +528,19 @@
     .about-strip-photo img{height:560px;}
     .about-strip-photo img.about-trail{height:360px;object-position:center 30%;}
     @media(max-width:768px){.bts-strip{grid-template-columns:1fr 1fr}.bts-strip .bts-wide{grid-column:1/-1}.bts-strip .bts-wide img{aspect-ratio:4/3}}
+
+    /* ── WORK PAGE ── */
+    .work-jump{display:flex;flex-wrap:wrap;gap:8px 22px;margin:8px 0 48px;padding:14px 0;border-top:1px solid rgba(20,17,14,.12);border-bottom:1px solid rgba(20,17,14,.12);position:sticky;top:72px;background:var(--cream,#faf4e8);z-index:5;}
+    .work-jump a{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#6b5d4f;text-decoration:none;}
+    .work-jump a:hover{color:#14110e;}
+    .work-sec{margin-bottom:72px;scroll-margin-top:140px;}
+    .work-note{font-family:'Cormorant Garamond',serif;font-size:19px;line-height:1.5;color:#3d342b;max-width:760px;margin:0 0 28px;}
+    #sec-campaigns .sig-cards{grid-template-columns:repeat(3,minmax(0,1fr));}
+    .video-grid.collapsed .is-more{display:none;}
+    .show-more{margin-top:24px;}
+    .video-card-where{opacity:.7;}
+    @media(max-width:900px){#sec-campaigns .sig-cards{grid-template-columns:1fr}}
+    @media(max-width:768px){.work-jump{top:57px;gap:6px 14px;overflow-x:auto;flex-wrap:nowrap;white-space:nowrap}}
 </style>
 <!-- Vercel Web Analytics (enable in the Vercel project's Analytics tab) -->
 <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
@@ -541,8 +554,7 @@
     <span></span><span></span><span></span>
   </button>
   <ul class="nav-links" id="nav-links">
-    <li><button class="nav-btn" data-page="field">Field Production</button></li>
-    <li><button class="nav-btn" data-page="remote">Social Storytelling</button></li>
+    <li><button class="nav-btn" data-page="field">Work</button></li>
     <li><button class="nav-btn" data-page="photography">Outdoor Photography</button></li>
   </ul>
 </nav>
@@ -595,7 +607,7 @@
       <button type="button" data-go="photography"><img src="/photography/trailrun.jpg" alt="Trail runner crossing golden autumn meadows toward a snowy peak" loading="lazy"></button>
       <button type="button" data-go="photography"><img src="/photography/rainier.jpg" alt="Hiker photographing Mt. Rainier at sunrise, reflected in a lake" loading="lazy"></button>
     </div>
-    <div class="home-more"><button type="button" class="home-btn" data-go="field">See field &amp; brand work →</button><button type="button" class="home-btn ghost" data-go="photography">See the photography →</button></div>
+    <div class="home-more"><button type="button" class="home-btn" data-go="field">See all work →</button><button type="button" class="home-btn ghost" data-go="photography">See the photography →</button></div>
   </section>
 
   <!-- ABOUT -->
@@ -643,27 +655,37 @@
       <path d="M73 95 C88 82 104 74 121 72" stroke="#8a4a2a" stroke-width="0.9" stroke-linecap="round"/>
       <path d="M73 70 C88 58 103 51 119 50" stroke="#8a4a2a" stroke-width="0.9" stroke-linecap="round"/>
     </svg>
-    <p class="section-desc">The videos below were produced in the field or at the studio, working directly with subjects, with a few desk-produced documentaries in the mix. As producer, I handle everything from pre-production through final cut: researching and sourcing characters, coordinating gear, managing logistics, and setting the editorial and visual direction. I also handle the parts of production people don't always see, like booking crews, getting permits, wrangling talent and travel, and coming up with a plan B when the weather doesn't cooperate.<br><br>On location, I'm often behind a camera myself, or working closely with a DP. I ask the questions that get people to say the thing they've never said on camera, and I make sure we leave with everything we need for the edit. Most importantly, I prioritize the well-being of every subject, making sure they feel safe, supported, and heard throughout the process.<br><br>Many of these stories take on the biggest issues of our time, gun violence, climate change, racism, and try to make them feel personal.</p>
+    <p class="section-desc">I produce stories in the field, in the studio and remotely, from pitch through final cut. On location, I'm often behind a camera myself or working closely with a DP, and I make sure every subject feels safe, supported and heard. I also handle the parts of production people don't always see, like booking crews, getting permits, wrangling talent and travel, and coming up with a plan B when the weather doesn't cooperate.</p>
+    <div class="work-jump" role="navigation" aria-label="Sections">
+      <a href="#sec-endurance">Running &amp; Endurance</a><a href="#sec-campaigns">Signature campaigns</a><a href="#sec-outdoors">Outdoors &amp; people</a><a href="#sec-brand">Brand work</a><a href="#sec-more">More stories</a>
+    </div>
+    <div class="work-sec" id="sec-endurance">
+      <div class="sig-label">Running &amp; Endurance</div>
+      <p class="work-note">Running stories are some of my favorites to tell, probably because I'm a runner myself. I try to move fast on these so we can share them while people are still talking about the race. Together they've reached 20M+ views.</p>
+      <div class="video-grid" id="endurance-grid"></div>
+    </div>
+    <div class="work-sec" id="sec-campaigns"></div>
+    <div class="work-sec" id="sec-outdoors">
+      <div class="sig-label">Outdoors &amp; people</div>
+      <div class="video-grid" id="outdoors-grid"></div>
+    </div>
+    <div class="work-sec" id="sec-brand">
+      <div class="sig-label">Brand work</div>
+      <p class="brand-roster">Through Shearwater Films (2015–2017): New Balance, Coach, Samsung, NBA China, VICE, United Way and AFROPUNK.</p>
+      <div class="video-grid" id="field-branded-grid"></div>
+    </div>
+    <div class="work-sec">
+      <div class="sig-label">Behind the scenes</div>
     <div class="bts-strip" id="field-bts">
       <figure class="bts-wide"><img src="/img/bts/overlook.jpg" alt="Faith filming a subject in a yellow suit at a hilltop overlook" loading="lazy"><figcaption>On location</figcaption></figure>
       <figure><img src="/img/bts/central-park.jpg" alt="Faith and a second shooter filming Chris Cooper in Central Park" loading="lazy"><figcaption>Two-camera shoot with Chris Cooper, Central Park</figcaption></figure>
       <figure><img src="/img/bts/marathon.jpg" alt="Faith with camera gear at the NYC Marathon finish line" loading="lazy"><figcaption>NYC Marathon finish line</figcaption></figure>
     </div>
-    <div class="section-meta"></div>
-    <div class="video-grid" id="field-grid"></div>
-    <div class="sig-label" style="margin-top:72px;">Branded content</div>
-    <p class="brand-roster">Through Shearwater Films (2015–2017): New Balance, Coach, Samsung, NBA China, VICE, United Way and AFROPUNK.</p>
-    <div class="video-grid" id="field-branded-grid"></div>
-  </section>
-</div>
-
-<!-- REMOTE -->
-<div id="remote-page" class="page">
-  <section style="padding-top:calc(72px + 72px);">
-    <p class="section-desc" style="margin-bottom:18px;">I produced these videos remotely, and usually fast. Some went from pitch to published in two days, and many of them reached millions of people.</p>
-    <p class="section-desc">As producer, I found and pitched subjects, conducted video interviews, acquired and cleared footage, and scripted and edited each piece to fit brand guidelines. My goal is always to stay true to each person's story and share their mission or accomplishment with a broad audience on social media. These videos often reach millions of viewers, but to me, the real impact is in how they change what people believe is possible, for others and for themselves.</p>
-    <div class="section-meta"></div>
-    <div class="video-grid" id="remote-grid"></div>
+    </div>
+    <div class="work-sec" id="sec-more">
+      <div class="sig-label">More stories</div>
+      <div class="video-grid" id="more-grid"></div>
+    </div>
   </section>
 </div>
 
@@ -822,7 +844,7 @@ function makeCard(v) {
   return '<div class="video-card-wrap">'+
     '<div class="video-card">'+
       '<div class="video-thumb-inner">'+thumbHtml+'</div>'+
-      '<div class="video-card-overlay"><div class="video-card-role">'+v.role+'</div></div>'+
+      '<div class="video-card-overlay"><div class="video-card-role">'+v.role+(v.where?'<span class="video-card-where"> · '+v.where+'</span>':'')+'</div></div>'+
       '<div class="video-card-play"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M5 3l11 6-11 6V3z" fill="#2e4a1e"/></svg></div>'+
       awardsHtml+
       '<a class="video-card-link" href="'+v.link+'" target="_blank" rel="noopener"></a>'+
@@ -859,7 +881,30 @@ var YT_NOCC = '&cc_load_policy=0&iv_load_policy=3&enablejsapi=1&origin=' + encod
   var t = document.createElement('script'); t.src = 'https://www.youtube.com/iframe_api'; document.head.appendChild(t);
 })();
 
-renderGrid('field-grid', videos.field);
+(function buildWorkGrids(){
+  var extra = [
+    { headline: "Record-Breaking: 2 Women Are Setting the Pace for an Amazing Marathon Feat", role: "Producer, Editor", views: "", award: "", thumb: "/img/thumbs/record-breaking-marathon.jpg", link: "https://www.youtube.com/watch?v=vIouVy9yjPc", where: "On location" },
+    { headline: "11-Year-Old Amputee Runs His Dream Races, Disney's Star Wars 5K", role: "Producer, Camera, Editor", views: "1M+ Views", award: "", link: "https://www.youtube.com/watch?v=evx2dBUGjd8", where: "On location" }
+  ];
+  videos.field.forEach(function(v){ if (!/Oppenheimer|Beaver Believers/.test(v.headline)) v.where = v.where || 'On location'; });
+  videos.remote.forEach(function(v){ v.where = v.where || 'Remote'; });
+  var all = videos.field.concat(videos.remote, extra);
+  function pick(keys){ return keys.map(function(k){ var f = all.filter(function(v){ return v.headline.indexOf(k) > -1; })[0]; return f; }).filter(Boolean); }
+  renderGrid('endurance-grid', pick(["Appalachian Trail","Greatest Comeback","Last Runner","Record-Breaking: 2 Women","11-Year-Old Amputee"]));
+  renderGrid('outdoors-grid', pick(["Chris Cooper","Ali Truwit","Black-Owned Coffee","Black Skydiver","All Bodies on Bikes","Trans and Nonbinary","Indigenous Basketball","National Park Rangers","High Diving","Ultra-Rare Dwarfism"]));
+  renderGrid('more-grid', pick(["Rescued Magpie","Oldest Music Store","Oppenheimer","Gun Violence Killed","Waiting for a Kidney","Real Life Bratz","Marie Kondo","Beaver Believers"]));
+  // Show the first 6, the rest on request
+  ['outdoors-grid','more-grid'].forEach(function(id){
+    var g = document.getElementById(id), cards = g ? g.children : [];
+    if (cards.length <= 6) return;
+    for (var i = 6; i < cards.length; i++) cards[i].classList.add('is-more');
+    g.classList.add('collapsed');
+    var btn = document.createElement('button'); btn.type = 'button'; btn.className = 'home-btn ghost show-more';
+    btn.textContent = 'Show all ' + cards.length;
+    btn.addEventListener('click', function(){ g.classList.remove('collapsed'); btn.remove(); });
+    g.parentNode.appendChild(btn);
+  });
+})();
 renderGrid('field-branded-grid', videos.branded);
 // Mini project notes under each branded film
 (function(){
@@ -884,9 +929,8 @@ renderGrid('field-branded-grid', videos.branded);
     cell.classList.add('open');
   });
 })();
-renderGrid('remote-grid', videos.remote.slice(1));
 (function buildRemoteFeatured(){
-  var grid = document.getElementById('remote-grid');
+  var grid = document.getElementById('endurance-grid');
   if (!grid) return;
   // Arizona 250 YouTube Short, muted loop with YouTube auto-captions turned off
   var YT_ID = 'GE8YaH8YnoI';
@@ -905,9 +949,7 @@ renderGrid('remote-grid', videos.remote.slice(1));
   box.innerHTML = '<div class="video-card-wrap feat-card">' +
     '<div class="fa-bg" aria-hidden="true">'+ytLoop('cover')+'</div><div class="fa-tint"></div>' +
     '<div class="fa-inner">'+frame+'<div class="feat-body"><div class="fa-kicker">Featured story</div>'+views+head+(v.likes||v.shares ? '<div class="fa-eng">'+(v.likes?'<span><b>'+v.likes+'</b> likes</span>':'')+(v.shares?'<span><b>'+v.shares+'</b> shares</span>':'')+'</div>' : '')+(v.note ? '<p class="fa-note">'+v.note+'</p>' : '')+'<span class="feat-watch">▶ Watch</span></div></div>' + link + '</div>';
-  var meta = grid.parentNode.querySelector('.section-meta') || grid;
-  grid.parentNode.insertBefore(label, meta);
-  grid.parentNode.insertBefore(box, meta);
+  grid.parentNode.insertBefore(box, grid);
   // Click plays the full video right in the vertical frame (no separate player above)
   var featCard = box.querySelector('.feat-card'), featMedia = box.querySelector('.feat-media'), featLoopHTML = featMedia.innerHTML;
   window.resetFeature = function(){
@@ -959,15 +1001,15 @@ function stopPremieres() {
   document.querySelectorAll('.premiere.on').forEach(function(p){ p.classList.remove('on'); p.querySelector('.premiere-frame').innerHTML = ''; });
   document.querySelectorAll('.video-card-wrap.playing').forEach(function(w){ w.classList.remove('playing'); });
 }
-['field','remote'].forEach(function(key) {
-  var grid = document.getElementById(key+'-grid');
+(function(){
+  var key = 'field';
+  var grid = document.getElementById('endurance-grid');
   if (!grid) return;
   var prem = document.createElement('div');
   prem.className = 'premiere';
   prem.id = key+'-premiere';
   prem.innerHTML = '<div class="premiere-frame"></div><div class="premiere-bar"><div><h3 class="premiere-title"></h3><div class="premiere-role"></div><div class="premiere-views" hidden></div></div><button type="button" class="premiere-close" aria-label="Close player">Close ×</button></div>';
-  var meta = grid.parentNode.querySelector('.section-meta') || grid;
-  grid.parentNode.insertBefore(prem, meta);
+  grid.parentNode.insertBefore(prem, grid);
   prem.querySelector('.premiere-close').addEventListener('click', function(){ stopPremieres(); });
   function onCardClick(ev) {
     var link = ev.target.closest('.video-card-link');
@@ -977,6 +1019,7 @@ function stopPremieres() {
     ev.preventDefault();
     var wrap = link.closest('.video-card-wrap');
     stopPremieres();
+    var g = wrap.closest('.video-grid'); if (g && prem.nextSibling !== g) g.parentNode.insertBefore(prem, g);
     prem.className = 'premiere on' + (e.shape !== 'wide' ? ' ' + e.shape : '');
     prem.querySelector('.premiere-frame').innerHTML = e.video ? '<video src="'+e.src+'" controls autoplay playsinline preload="auto" style="position:absolute;inset:0;width:100%;height:100%;background:#000"></video>' : '<iframe src="'+e.src+'" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen title="Video player"></iframe>';
     prem.querySelector('.premiere-title').textContent = wrap.querySelector('.video-card-headline').textContent;
@@ -986,41 +1029,12 @@ function stopPremieres() {
     wrap.classList.add('playing');
     prem.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
-  grid.addEventListener('click', onCardClick);
-  var feat = document.getElementById(key+'-featured');
-  var branded = document.getElementById(key+'-branded-grid');
-  if (branded) branded.addEventListener('click', onCardClick);
-});
+  ['endurance-grid','outdoors-grid','field-branded-grid','more-grid'].forEach(function(id){ var g = document.getElementById(id); if (g) g.addEventListener('click', onCardClick); });
+})();
 document.addEventListener('click', function(ev){ if (ev.target.closest('.nav-btn, [data-page]')) stopPremieres(); }, true);
 
 // ── Signature Projects (Field Production) ──
 var SIG_PROJECTS = [
-  {
-    id: 'endurance',
-    kicker: 'ABC News · Good Morning America',
-    title: "Running & Endurance",
-    sub: "Running and endurance stories about people pushing past what they thought possible",
-    role: "Producer · Editor",
-    cover: "/img/thumbs/arizona.jpg",
-    scope: "6 stories · running & endurance",
-    stats: [["20M+","views across platforms"],["6","stories"],["2 days","pitch to publish"]],
-    desc: "Running stories are some of my favorites to tell, probably because I'm a runner myself. These are about people doing things most of us can't imagine, like running 250 miles through the Arizona desert, and about the last runner to cross the NYC Marathon finish line. I try to move fast on these so we can share them while people are still talking about the race.",
-    myrole: [
-      "Found and pitched each runner, often within days of their finish",
-      "Interviewed athletes and sourced and cleared race footage",
-      "Scripted and edited for social, turning around the Arizona 250 story within 2 days of the record for 10M views, 200K likes and 30K shares"
-    ],
-    lead: ["GE8YaH8YnoI","This woman just made ultramarathon history in a 56-hour, 250-mile run in Arizona","tall"],
-    videos: [
-      ["tzK-LmXpy8s","Woman shatters Appalachian Trail speed record","","9M views"],
-      ["xJelbbYF9z8","This might be the greatest comeback in ultramarathon history"],
-      ["https://www.instagram.com/reels/DQulQweDQQs/","Last runner to finish the NYC Marathon shares her journey to triumph","","500K views · Watch on Instagram \u2197"],
-      ["vIouVy9yjPc","Record-breaking: 2 women are setting the pace for an amazing marathon feat"],
-      ["evx2dBUGjd8","11-year-old amputee runs his dream races at Disney's Star Wars 5K","","1M+ views"]
-    ],
-    thumbs: { "https://www.instagram.com/reels/DQulQweDQQs/": "/img/thumbs/nyc-marathon-last-runner.jpg" },
-    award: "20M+ views across platforms"
-  },
   {
     id: 'dfs',
     kicker: 'ABC News · Good Morning America · Dec 2022',
@@ -1134,26 +1148,19 @@ var SIG_PROJECTS = [
   }
 ];
 (function buildSignature(){
-  var fieldGrid = document.getElementById('field-grid');
-  if (!fieldGrid) return;
+  if (!document.getElementById('sec-campaigns')) return;
   function esc(t){ return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
   function ytEmbed(id){ if (id.indexOf('tt:')===0) return 'https://www.tiktok.com/embed/v2/'+id.slice(3); return 'https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0&playsinline=1'+YT_NOCC; }
   function thumb(p,id){ if (p.thumbs && p.thumbs[id]) return p.thumbs[id]; return id.indexOf('tt:')===0 ? p.cover : 'https://i.ytimg.com/vi/'+id+'/mqdefault.jpg'; }
   var wrap = document.createElement('div');
   wrap.className = 'sig';
-  wrap.innerHTML = '<div class="sig-label">Signature digital campaigns</div><div class="sig-cards">' +
+  wrap.innerHTML = '<div class="sig-label">Signature campaigns</div><div class="sig-cards">' +
     SIG_PROJECTS.map(function(p){
       return '<button type="button" class="sig-card" data-sig="'+p.id+'" aria-label="View project: '+esc(p.title)+'">' +
         '<img src="'+p.cover+'" alt="" loading="lazy">'+(p.loop?'<video class="sig-loop" src="'+p.loop+'" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>':'')+'<span class="shade"></span>'+(p.hulu?'<span class="hulu-badge">Streaming on <b>hulu</b></span>':'')+'<span class="open">View project</span>' +
         '<span class="body"><span class="kicker">'+esc(p.award)+'</span><h3>'+esc(p.title)+'</h3><span class="scope">'+esc(p.scope)+'</span></span></button>';
     }).join('') + '</div><div class="sig-panel" id="sig-panel" role="region" aria-live="polite"></div>';
-  var meta = fieldGrid.parentNode.querySelector('.section-meta') || fieldGrid;
-  fieldGrid.parentNode.insertBefore(wrap, meta);
-  var oneOff = document.createElement('div');
-  oneOff.className = 'sig-label';
-  oneOff.style.marginTop = '8px';
-  oneOff.textContent = 'Field & studio original productions';
-  fieldGrid.parentNode.insertBefore(oneOff, meta);
+  document.getElementById('sec-campaigns').appendChild(wrap);
   var panel = wrap.querySelector('#sig-panel');
   function play(p, id, title, shape){
     var pl = panel.querySelector('.sig-player');
@@ -1288,12 +1295,13 @@ showPage('home');
 (function(){
   var box = document.getElementById('home-camps'); if (!box || typeof SIG_PROJECTS === 'undefined') return;
   var esc = function(t){ return String(t||'').replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); };
-  box.innerHTML = SIG_PROJECTS.map(function(p){
+  box.innerHTML = '<button type="button" class="sig-card" data-open="endurance" aria-label="View Running and Endurance"><img src="/img/thumbs/arizona.jpg" alt="" loading="lazy"><span class="shade"></span><span class="open">View project</span><span class="body"><span class="kicker">20M+ views across platforms</span><h3>Running &amp; Endurance</h3><span class="scope">6 stories · ultras, marathons and trail records</span></span></button>' + SIG_PROJECTS.map(function(p){
     return '<button type="button" class="sig-card" data-open="'+p.id+'" aria-label="View project: '+esc(p.title)+'"><img src="'+p.cover+'" alt="" loading="lazy"><span class="shade"></span>'+(p.hulu?'<span class="hulu-badge">Streaming on <b>hulu</b></span>':'')+'<span class="open">View project</span><span class="body"><span class="kicker">'+esc(p.award)+'</span><h3>'+esc(p.title)+'</h3><span class="scope">'+esc(p.scope)+'</span></span></button>';
   }).join('');
   box.addEventListener('click', function(e){
     var b = e.target.closest('[data-open]'); if (!b) return;
     showPage('field');
+    if (b.dataset.open === 'endurance') { setTimeout(function(){ document.getElementById('sec-endurance').scrollIntoView({behavior:'smooth'}); }, 60); return; }
     var card = document.querySelector('#field-page .sig-card[data-sig="'+b.dataset.open+'"]');
     if (card) setTimeout(function(){ card.click(); }, 60);
   });
