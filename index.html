@@ -610,7 +610,7 @@
     <div class="about-strip-text">
       <div class="about-strip-eyebrow">About Faith</div>
       <p>I made my first video in high school, advocating for bike lanes along our school's main road. It was a small project (with shaky footage and that all-too-familiar iMovie stock music) but it actually helped get the lanes built and showed me early on the power of video storytelling to make a difference in the real world.</p>
-      <p>Since then, I've been pitching, producing, and editing videos that have reached over a billion viewers. I've done editorial work at ABC News, Good Morning America, and Group Nine Media, along with branded storytelling for clients like Coach and New Balance. Across all of it, the goal has stayed the same: to make work that people feel, not just watch.</p>
+      <p>Since then, I've been pitching, producing, and editing videos that have reached over a billion viewers. I've done editorial work at ABC News, Good Morning America, and The Dodo, along with branded storytelling for clients like Coach and New Balance. Across all of it, the goal has stayed the same: to make work that people feel, not just watch.</p>
       <p>On brand shoots, I'm usually the one keeping everything moving. I find the people, lock down locations and permits, build the schedule and budget, and make sure we walk away with what we need for both video and stills. I also love digging into why something performed well, especially those first few seconds that make someone keep watching.</p>
       <p>These days I produce breaking news at ABC News, five to seven videos a day. In between, I carve out time to find and produce the outdoor stories I care about most, usually on my own from pitch to publish. It's the work I'm most excited to keep doing.</p>
       <p>Outside of work, I'm usually outdoors with a camera in hand, hiking, running, rockhounding (ask me about this!), swimming in alpine lakes, biking around Seattle, or practicing on the pottery wheel.</p>
@@ -649,7 +649,7 @@
     </svg>
     <p class="section-desc">I produce stories in the field, in the studio and remotely, from pitch through final cut. On location, I'm often behind a camera myself or working closely with a DP, and I make sure every subject feels safe, supported and heard. I also handle the parts of production people don't always see, like booking crews, getting permits, wrangling talent and travel, and coming up with a plan B when the weather doesn't cooperate.</p>
     <div class="work-jump" role="navigation" aria-label="Sections">
-      <a href="#sec-endurance">Running &amp; Endurance</a><a href="#sec-brand">Brand work</a><a href="#sec-campaigns">Signature campaigns</a><a href="#sec-outdoors">Outdoors &amp; people</a><a href="#sec-more">More stories</a>
+      <a href="#sec-endurance">Running &amp; Endurance</a><a href="#sec-brand">Brand work</a><a href="#sec-campaigns">Signature campaigns</a><a href="#sec-outdoors">Outdoors &amp; people</a><a href="#sec-dodo">The Dodo</a><a href="#sec-more">More stories</a>
     </div>
     <div class="work-sec" id="sec-endurance">
       <div class="sig-label">Running &amp; Endurance</div>
@@ -665,6 +665,11 @@
     <div class="work-sec" id="sec-outdoors">
       <div class="sig-label">Outdoors &amp; people</div>
       <div class="video-grid" id="outdoors-grid"></div>
+    </div>
+    <div class="work-sec" id="sec-dodo">
+      <div class="sig-label">The Dodo</div>
+      <p class="work-note">Before ABC, I produced and edited 350+ videos for The Dodo, averaging more than 5M views each.</p>
+      <div class="video-grid" id="dodo-grid"></div>
     </div>
     <div class="work-sec" id="sec-more">
       <div class="sig-label">More stories</div>
@@ -876,7 +881,12 @@ var YT_NOCC = '&cc_load_policy=0&iv_load_policy=3&enablejsapi=1&origin=' + encod
   function pick(keys){ return keys.map(function(k){ var f = all.filter(function(v){ return v.headline.indexOf(k) > -1; })[0]; return f; }).filter(Boolean); }
   renderGrid('endurance-grid', pick(["Appalachian Trail","Greatest Comeback","Last Runner","Record-Breaking: 2 Women","11-Year-Old Amputee"]));
   renderGrid('outdoors-grid', pick(["Chris Cooper","Ali Truwit","Black-Owned Coffee","Black Skydiver","All Bodies on Bikes","Trans and Nonbinary","Indigenous Basketball","National Park Rangers","High Diving","Ultra-Rare Dwarfism"]));
-  renderGrid('more-grid', pick(["Rescued Magpie","Oldest Music Store","Oppenheimer","Gun Violence Killed","Waiting for a Kidney","Real Life Bratz","Marie Kondo","Beaver Believers"]));
+  var dodo = [
+    { headline: "Squirrel's Been Visiting Her Human Mom for Almost a Decade", role: "Producer, Editor", views: "79M Views", award: "", thumb: "/img/thumbs/dodo-squirrel.jpg", link: "https://www.facebook.com/watch/?v=1695205090560470" },
+    { headline: "Rescue Dog Jumps Off Cliffs with His Dad", role: "Producer, Editor", views: "39M Views", award: "", thumb: "/img/thumbs/dodo-paco.jpg", link: "https://www.facebook.com/watch/?v=1513673102100693" }
+  ].concat(pick(["Rescued Magpie"]));
+  renderGrid('dodo-grid', dodo);
+  renderGrid('more-grid', pick(["Oldest Music Store","Oppenheimer","Gun Violence Killed","Waiting for a Kidney","Real Life Bratz","Marie Kondo","Beaver Believers"]));
   // Show the first 6, the rest on request
   ['outdoors-grid','more-grid'].forEach(function(id){
     var g = document.getElementById(id), cards = g ? g.children : [];
@@ -966,7 +976,7 @@ var homeVideos = [
 renderGrid('home-grid', homeVideos);
 
 // ── Premiere player: clicking a card plays it at the top of its section ──
-var SQUARE_VIDEOS = ['zitHgGLENm0','BtQAkCxgwwY','ul9db2qbbbg','lsoPy5ZbhoI','1748094518604860'];
+var SQUARE_VIDEOS = ['1513673102100693','1695205090560470','zitHgGLENm0','BtQAkCxgwwY','ul9db2qbbbg','lsoPy5ZbhoI','1748094518604860'];
 var TALL_VIDEOS = ['LsWSSCbczQc'];
 function embedFor(url) {
   var m, shape = 'wide', src = null;
@@ -1013,7 +1023,7 @@ function stopPremieres() {
     wrap.classList.add('playing');
     prem.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
-  ['endurance-grid','outdoors-grid','field-branded-grid','more-grid'].forEach(function(id){ var g = document.getElementById(id); if (g) g.addEventListener('click', onCardClick); });
+  ['endurance-grid','outdoors-grid','field-branded-grid','dodo-grid','more-grid'].forEach(function(id){ var g = document.getElementById(id); if (g) g.addEventListener('click', onCardClick); });
 })();
 document.addEventListener('click', function(ev){ if (ev.target.closest('.nav-btn, [data-page]')) stopPremieres(); }, true);
 
