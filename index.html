@@ -474,7 +474,7 @@
 
     /* ── HOME: SELECTED WORK ── */
     .home-work{padding:clamp(48px,6vw,88px) max(4vw,24px) clamp(56px,6vw,96px);max-width:1440px;margin:0 auto;}
-    .home-camps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;}
+    .home-camps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;}
     .home-camps .sig-card{aspect-ratio:16/10;}
     .home-photos{display:grid;grid-template-columns:1.5fr 1fr 1fr .67fr;gap:12px;height:clamp(200px,22vw,320px);}
     .home-photos button{all:unset;cursor:pointer;overflow:hidden;border-radius:2px;display:block;}
@@ -541,6 +541,14 @@
     .video-card-where{opacity:.7;}
     @media(max-width:900px){#sec-campaigns .sig-cards{grid-template-columns:1fr}}
     @media(max-width:768px){.work-jump{top:57px;gap:6px 14px;overflow-x:auto;flex-wrap:nowrap;white-space:nowrap}}
+
+    /* quieter view badges in grids */
+    .video-grid .video-card-views{font-family:'DM Mono',monospace;font-size:10px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;padding:5px 8px;background:rgba(20,17,14,.72);color:#faf4e8;box-shadow:none;border-radius:2px;bottom:8px;right:8px;}
+    .video-grid .video-card-views::before,.video-grid .video-card-views::after{display:none;}
+    /* smaller Arizona feature */
+    .feat-a .fa-inner{grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:48px;padding:36px 48px;}
+    .feat-a .video-card-headline{font-size:clamp(22px,2.2vw,30px);}
+    @media(max-width:800px){.home-camps{grid-template-columns:1fr}}
 </style>
 <!-- Vercel Web Analytics (enable in the Vercel project's Analytics tab) -->
 <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
@@ -619,7 +627,6 @@
       <div class="about-strip-eyebrow">About Faith</div>
       <p>I made my first video in high school, advocating for bike lanes along our school's main road. It was a small project (with shaky footage and that all-too-familiar iMovie stock music) but it actually helped get the lanes built and showed me early on the power of video storytelling to make a difference in the real world.</p>
       <p>Since then, I have been pitching, producing, and editing videos that have reached over a billion viewers. I have done editorial work at ABC News, Good Morning America, and Group Nine Media, along with branded storytelling for clients like Coach and New Balance. Across all of it, the goal has stayed the same: to make work that people feel, not just watch.</p>
-      <p>A growing focus of my work has been outdoor storytelling, especially running, endurance, and the human spirit that shows up in those environments. I am drawn to the moments where people push beyond what they thought they could do and how those experiences connect back to something universal.</p>
       <p>On brand shoots, I'm usually the one keeping everything moving. I find the people, lock down locations and permits, build the schedule and budget, and make sure we walk away with what we need for both video and stills. I also love digging into why something performed well, especially those first few seconds that make someone keep watching.</p>
       <p>Outside of work, I am usually outdoors with a camera in hand, hiking, running, rockhounding (ask me about this!), swimming in alpine lakes, biking around Seattle, or practicing on the pottery wheel.</p>
 
@@ -657,22 +664,22 @@
     </svg>
     <p class="section-desc">I produce stories in the field, in the studio and remotely, from pitch through final cut. On location, I'm often behind a camera myself or working closely with a DP, and I make sure every subject feels safe, supported and heard. I also handle the parts of production people don't always see, like booking crews, getting permits, wrangling talent and travel, and coming up with a plan B when the weather doesn't cooperate.</p>
     <div class="work-jump" role="navigation" aria-label="Sections">
-      <a href="#sec-endurance">Running &amp; Endurance</a><a href="#sec-campaigns">Signature campaigns</a><a href="#sec-outdoors">Outdoors &amp; people</a><a href="#sec-brand">Brand work</a><a href="#sec-more">More stories</a>
+      <a href="#sec-endurance">Running &amp; Endurance</a><a href="#sec-brand">Brand work</a><a href="#sec-campaigns">Signature campaigns</a><a href="#sec-outdoors">Outdoors &amp; people</a><a href="#sec-more">More stories</a>
     </div>
     <div class="work-sec" id="sec-endurance">
       <div class="sig-label">Running &amp; Endurance</div>
       <p class="work-note">Running stories are some of my favorites to tell, probably because I'm a runner myself. I try to move fast on these so we can share them while people are still talking about the race. Together they've reached 20M+ views.</p>
       <div class="video-grid" id="endurance-grid"></div>
     </div>
-    <div class="work-sec" id="sec-campaigns"></div>
-    <div class="work-sec" id="sec-outdoors">
-      <div class="sig-label">Outdoors &amp; people</div>
-      <div class="video-grid" id="outdoors-grid"></div>
-    </div>
     <div class="work-sec" id="sec-brand">
       <div class="sig-label">Brand work</div>
       <p class="brand-roster">Through Shearwater Films (2015–2017): New Balance, Coach, Samsung, NBA China, VICE, United Way and AFROPUNK.</p>
       <div class="video-grid" id="field-branded-grid"></div>
+    </div>
+    <div class="work-sec" id="sec-campaigns"></div>
+    <div class="work-sec" id="sec-outdoors">
+      <div class="sig-label">Outdoors &amp; people</div>
+      <div class="video-grid" id="outdoors-grid"></div>
     </div>
     <div class="work-sec" id="sec-more">
       <div class="sig-label">More stories</div>
@@ -773,27 +780,27 @@ var videos = {
       myrole: "Produced the recap shoot, coordinating multiple camera operators to cover every angle and shuttling cards to the edit so the video was ready within 2 hours of the last set. Handled artist licensing, talent access and logistics across overlapping deadlines." }
   ],
   field: [
-    { headline: "After Racist Park Encounter, Chris Cooper Takes Us Birding in Central Park", role: "Producer, Camera, Editor", views: "1M+ Views", award: "", link: "https://www.youtube.com/watch?v=-qd2XyGFTzk" },
-    { headline: "Meet the 89-Year-Old Puerto Rican Owner of NYC's Oldest Music Store", role: "Director, Lead Producer, Editor", views: "1M Views", award: "", link: "https://www.youtube.com/watch?v=BX0k_h6vXYo" },
-    { headline: "Black-Owned Coffee Company on a Mission to Increase Diversity in the Outdoors", role: "Director, Producer, Camera, Editor", views: "", award: "", link: "https://www.youtube.com/watch?v=Xt2SPXiIYpA" },
-    { headline: "Indigenous Basketball League", role: "Director, Producer, Camera, Editor", views: "", award: "", link: "https://www.youtube.com/watch?v=PG1t8cbC6QM" },
-    { headline: "Meet the Hockey Team Made Up Entirely of Trans and Nonbinary Athletes", role: "Director, Producer, Camera, Editor", views: "", award: "", link: "https://www.youtube.com/watch?v=Ws0fWrOazoQ" },
+    { headline: "After Racist Park Encounter, Chris Cooper Takes Us Birding in Central Park", role: "Producer, Camera, Editor", views: "1M+ Views", award: "", thumb: "/img/thumbs/chris-cooper.jpg", link: "https://www.youtube.com/watch?v=-qd2XyGFTzk" },
+    { headline: "Meet the 89-Year-Old Puerto Rican Owner of NYC's Oldest Music Store", role: "Director, Lead Producer, Editor", views: "1M Views", award: "", thumb: "/img/thumbs/music-store.jpg", link: "https://www.youtube.com/watch?v=BX0k_h6vXYo" },
+    { headline: "Black-Owned Coffee Company on a Mission to Increase Diversity in the Outdoors", role: "Director, Producer, Camera, Editor", views: "", award: "", thumb: "/img/thumbs/campfire-coffee.jpg", link: "https://www.youtube.com/watch?v=Xt2SPXiIYpA" },
+    { headline: "Indigenous Basketball League", role: "Director, Producer, Camera, Editor", views: "", award: "", thumb: "/img/thumbs/indigenous-basketball.jpg", link: "https://www.youtube.com/watch?v=PG1t8cbC6QM" },
+    { headline: "Meet the Hockey Team Made Up Entirely of Trans and Nonbinary Athletes", role: "Director, Producer, Camera, Editor", views: "", award: "", thumb: "/img/thumbs/hockey.jpg", link: "https://www.youtube.com/watch?v=Ws0fWrOazoQ" },
     { headline: "\"Forgotten Collateral Damage\": The Stories You Didn't See in 'Oppenheimer'", role: "Director, Producer, Editor", views: "", award: "Deadline Award Nominee", link: "https://youtu.be/U_k2n9MCzDI" },
-    { headline: "Gun Violence Killed Her Daughter. Now This Chicago Mom Is Fighting Urban Terrorism", role: "Director, Producer, Editor", views: "", award: "", link: "https://www.youtube.com/watch?v=ObTFhYvtkaI" },
+    { headline: "Gun Violence Killed Her Daughter. Now This Chicago Mom Is Fighting Urban Terrorism", role: "Director, Producer, Editor", views: "", award: "", thumb: "/img/thumbs/chicago.jpg", link: "https://www.youtube.com/watch?v=ObTFhYvtkaI" },
     { headline: "The Disheartening Experience of Waiting for a Kidney", role: "Producer, Camera, Editor", views: "", award: "The Atlantic Editor's Pick", thumb: "/img/thumbs/kidney.jpg", link: "https://vimeo.com/176664703" },
-    { headline: "Meet the Model Who Calls Herself a Real Life Bratz Doll", role: "Director, Editor", views: "", award: "", link: "https://www.youtube.com/watch?v=WaF9iic-Wkw" },
-    { headline: "We Asked Marie Kondo to Fold a Bag of Potato Chips...", role: "Producer, Camera, Editor", views: "2M+ Views", award: "", link: "https://www.youtube.com/watch?v=3_ObiS4X7Go" },
+    { headline: "Meet the Model Who Calls Herself a Real Life Bratz Doll", role: "Director, Editor", views: "", award: "", thumb: "/img/thumbs/bratz.jpg", link: "https://www.youtube.com/watch?v=WaF9iic-Wkw" },
+    { headline: "We Asked Marie Kondo to Fold a Bag of Potato Chips...", role: "Producer, Camera, Editor", views: "2M+ Views", award: "", thumb: "/img/thumbs/kondo.jpg", link: "https://www.youtube.com/watch?v=3_ObiS4X7Go" },
     { headline: "The Beaver Believers", role: "Post-Production Intern", views: "", award: "BANFF Film Festival Official Selection", thumb: "/img/thumbs/beaver-believers.jpg", link: "https://www.youtube.com/watch?v=FQbVxvYygvk" }
   ],
   remote: [
     { headline: "This Woman Just Made Ultramarathon History in 56-Hour, 250-Mile Run in Arizona", role: "Producer, Editor", views: "10M Views", likes: "200K", shares: "30K", award: "", thumb: "/img/thumbs/arizona.jpg", link: "https://www.facebook.com/reel/944012738476586" },
     { headline: "Woman Shatters Appalachian Trail Speed Record", role: "Producer, Editor", views: "9M Views", award: "", thumb: "/img/thumbs/appalachian-trail.jpg", link: "https://www.facebook.com/watch/?ref=embed_video&v=1863335494439730" },
     { headline: "Baby Born with Ultra-Rare Dwarfism Lived Life Full of Adventure as 'Perpetual Infant'", role: "Producer, Editor", views: "10M Views", award: "", thumb: "/img/thumbs/little-leo.jpg", link: "https://www.facebook.com/watch/?ref=embed_video&v=1067651284365888" },
-    { headline: "This Might Be the Greatest Comeback in Ultramarathon History", role: "Producer, Editor", views: "", award: "", link: "https://www.youtube.com/watch?v=xJelbbYF9z8" },
+    { headline: "This Might Be the Greatest Comeback in Ultramarathon History", role: "Producer, Editor", views: "", award: "", thumb: "/img/thumbs/comeback.jpg", link: "https://www.youtube.com/watch?v=xJelbbYF9z8" },
     { headline: "Last Runner to Finish New York City Marathon Shares Harrowing Journey to Triumph", role: "Producer, Editor", views: "500K Views", award: "", thumb: "/img/thumbs/nyc-marathon-last-runner.jpg", link: "https://www.instagram.com/reels/DQulQweDQQs/" },
     { headline: "Rescued Magpie Helps Woman Believe in Herself Again", role: "Producer, Editor, Graphics", views: "47M Views", award: "", thumb: "/img/thumbs/magpie.jpg", link: "https://www.facebook.com/watch/?ref=embed_video&v=1748094518604860" },
     { headline: "National Park Rangers Speak Out on Mass Layoffs, Impact to Visitors", role: "Producer, Editor", views: "", award: "", thumb: "/img/thumbs/park-rangers.jpg", link: "https://www.facebook.com/watch/?ref=embed_video&v=1808553756664015" },
-    { headline: "1 Year after Shark Attack, Ali Truwit Is Preparing to Swim in Paralympics", role: "Producer, Editor", views: "", award: "", link: "https://www.youtube.com/watch?v=LsWSSCbczQc" },
+    { headline: "1 Year after Shark Attack, Ali Truwit Is Preparing to Swim in Paralympics", role: "Producer, Editor", views: "", award: "", thumb: "/img/thumbs/ali-truwit.jpg", link: "https://www.youtube.com/watch?v=LsWSSCbczQc" },
     { headline: "How Two Friends Started a Size-Inclusive Cycling Group, 'All Bodies on Bikes'", role: "Producer, Editor", views: "", award: "", thumb: "/img/thumbs/all-bodies-on-bikes.jpg", link: "https://www.youtube.com/watch?v=BtQAkCxgwwY" },
     { headline: "Meet the Black Skydiver Behind the Social Media Movement to Diversify the Outdoors", role: "Producer, Editor", views: "", award: "", thumb: "/img/thumbs/black-skydiver.jpg", link: "https://www.youtube.com/watch?v=ul9db2qbbbg" },
     { headline: "How This Woman's Epic High Diving Has Brought Her to a Place of Self-Love", role: "Producer, Editor", views: "", award: "", thumb: "/img/thumbs/high-diving.jpg", link: "https://www.youtube.com/watch?v=lsoPy5ZbhoI" }
@@ -876,7 +883,7 @@ var YT_NOCC = '&cc_load_policy=0&iv_load_policy=3&enablejsapi=1&origin=' + encod
 (function buildWorkGrids(){
   var extra = [
     { headline: "Record-Breaking: 2 Women Are Setting the Pace for an Amazing Marathon Feat", role: "Producer, Editor", views: "", award: "", thumb: "/img/thumbs/record-breaking-marathon.jpg", link: "https://www.youtube.com/watch?v=vIouVy9yjPc", where: "On location" },
-    { headline: "11-Year-Old Amputee Runs His Dream Races, Disney's Star Wars 5K", role: "Producer, Camera, Editor", views: "1M+ Views", award: "", link: "https://www.youtube.com/watch?v=evx2dBUGjd8", where: "On location" }
+    { headline: "11-Year-Old Amputee Runs His Dream Races, Disney's Star Wars 5K", role: "Producer, Camera, Editor", views: "1M+ Views", award: "", thumb: "/img/thumbs/amputee-5k.jpg", link: "https://www.youtube.com/watch?v=evx2dBUGjd8", where: "On location" }
   ];
   videos.field.forEach(function(v){ if (!/Oppenheimer|Beaver Believers/.test(v.headline)) v.where = v.where || 'On location'; });
   videos.remote.forEach(function(v){ v.where = v.where || 'Remote'; });
@@ -1287,13 +1294,13 @@ showPage('home');
 (function(){
   var box = document.getElementById('home-camps'); if (!box || typeof SIG_PROJECTS === 'undefined') return;
   var esc = function(t){ return String(t||'').replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); };
-  box.innerHTML = '<button type="button" class="sig-card" data-open="endurance" aria-label="View Running and Endurance"><img src="/img/thumbs/arizona.jpg" alt="" loading="lazy"><span class="shade"></span><span class="open">View project</span><span class="body"><span class="kicker">20M+ views across platforms</span><h3>Running &amp; Endurance</h3><span class="scope">6 stories · ultras, marathons and trail records</span></span></button>' + SIG_PROJECTS.map(function(p){
+  box.innerHTML = '<button type="button" class="sig-card" data-open="endurance" aria-label="View Running and Endurance"><img src="/img/thumbs/arizona.jpg" alt="" loading="lazy"><span class="shade"></span><span class="open">View project</span><span class="body"><span class="kicker">20M+ views across platforms</span><h3>Running &amp; Endurance</h3><span class="scope">6 stories · ultras, marathons and trail records</span></span></button>' + '<button type="button" class="sig-card" data-open="brand" aria-label="View brand work"><img src="/branded/newbalance.jpg" alt="" loading="lazy"><span class="shade"></span><span class="open">View project</span><span class="body"><span class="kicker">New Balance · Coach · AFROPUNK</span><h3>Brand work</h3><span class="scope">Shearwater Films · 2015\u20132017</span></span></button>' + SIG_PROJECTS.filter(function(p){ return p.id === 'clubq'; }).map(function(p){
     return '<button type="button" class="sig-card" data-open="'+p.id+'" aria-label="View project: '+esc(p.title)+'"><img src="'+p.cover+'" alt="" loading="lazy"><span class="shade"></span>'+(p.hulu?'<span class="hulu-badge">Streaming on <b>hulu</b></span>':'')+'<span class="open">View project</span><span class="body"><span class="kicker">'+esc(p.award)+'</span><h3>'+esc(p.title)+'</h3><span class="scope">'+esc(p.scope)+'</span></span></button>';
   }).join('');
   box.addEventListener('click', function(e){
     var b = e.target.closest('[data-open]'); if (!b) return;
     showPage('field');
-    if (b.dataset.open === 'endurance') { setTimeout(function(){ document.getElementById('sec-endurance').scrollIntoView({behavior:'smooth'}); }, 60); return; }
+    if (b.dataset.open === 'endurance' || b.dataset.open === 'brand') { var t = document.getElementById(b.dataset.open === 'brand' ? 'sec-brand' : 'sec-endurance'); setTimeout(function(){ t.scrollIntoView({behavior:'smooth'}); }, 60); return; }
     var card = document.querySelector('#field-page .sig-card[data-sig="'+b.dataset.open+'"]');
     if (card) setTimeout(function(){ card.click(); }, 60);
   });
