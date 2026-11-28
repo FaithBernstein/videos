@@ -465,6 +465,25 @@
     .brand-h{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--amber);margin-top:14px;}
     .brand-info p{margin:4px 0 0;font-family:'Cormorant Garamond',serif;font-size:18px;line-height:1.45;color:#3d342b;}
     .brand-grid .video-card-headline{display:none;}
+
+    /* ── HOME: SELECTED WORK ── */
+    .home-work{padding:clamp(48px,6vw,88px) max(4vw,24px) clamp(56px,6vw,96px);max-width:1440px;margin:0 auto;}
+    .home-camps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;}
+    .home-camps .sig-card{aspect-ratio:16/10;}
+    .home-photos{display:grid;grid-template-columns:1.5fr 1fr 1fr .67fr;gap:12px;height:clamp(200px,22vw,320px);}
+    .home-photos button{all:unset;cursor:pointer;overflow:hidden;border-radius:2px;display:block;}
+    .home-photos img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s ease;}
+    .home-photos button:hover img{transform:scale(1.04);}
+    .home-more{display:flex;gap:12px;flex-wrap:wrap;margin-top:36px;}
+    .home-btn{font-family:'DM Mono',monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;background:#14110e;color:#faf4e8;border:1px solid #14110e;border-radius:999px;padding:12px 20px;cursor:pointer;}
+    .home-btn.ghost{background:none;color:#14110e;}
+    .home-btn:hover{opacity:.85;}
+    .ph-portraits-section{padding-top:clamp(40px,5vw,72px)!important;padding-bottom:clamp(24px,3vw,40px)!important;}
+    .ph-portraits-note{max-width:760px;font-family:'Cormorant Garamond',serif;font-size:19px;line-height:1.5;color:#3d342b;margin:0 0 24px;}
+    .ph-portraits{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(8px,1vw,14px);max-width:1360px;}
+    .ph-portraits img{width:100%;aspect-ratio:1;object-fit:cover;display:block;border-radius:2px;cursor:zoom-in;background:var(--cream-dark);}
+    @media(max-width:1000px){.home-camps{grid-template-columns:1fr 1fr}.ph-portraits{grid-template-columns:repeat(4,minmax(0,1fr))}}
+    @media(max-width:700px){.home-camps{grid-template-columns:1fr}.home-photos{grid-template-columns:1fr 1fr;height:auto}.home-photos button{aspect-ratio:1}.ph-portraits{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
 <!-- Vercel Web Analytics (enable in the Vercel project's Analytics tab) -->
 <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
@@ -478,8 +497,8 @@
     <span></span><span></span><span></span>
   </button>
   <ul class="nav-links" id="nav-links">
-    <li><button class="nav-btn" data-page="remote">Remote Storytelling</button></li>
     <li><button class="nav-btn" data-page="field">Field Production</button></li>
+    <li><button class="nav-btn" data-page="remote">Social Storytelling</button></li>
     <li><button class="nav-btn" data-page="photography">Outdoor Photography</button></li>
   </ul>
 </nav>
@@ -514,6 +533,20 @@
       <iframe src="https://player.vimeo.com/video/1175371110?autoplay=1&loop=1&byline=0&title=0&muted=1&controls=0&background=1" frameborder="0" allow="autoplay; fullscreen" allowfullscreen></iframe>
     </div>
   </div>
+
+  <!-- SELECTED WORK -->
+  <section class="home-work">
+    <div class="sig-label">Signature digital campaigns</div>
+    <div class="home-camps" id="home-camps"></div>
+    <div class="sig-label" style="margin-top:56px">Outdoor photography</div>
+    <div class="home-photos">
+      <button type="button" data-go="photography"><img src="/photography/shuksan.jpg" alt="Silhouetted woman balancing on a ridge in front of Mt. Shuksan at pink twilight" loading="lazy"></button>
+      <button type="button" data-go="photography"><img src="/photography/campsite.jpg" alt="Friends cooking at a waterfront campsite at golden hour" loading="lazy"></button>
+      <button type="button" data-go="photography"><img src="/photography/trailrun.jpg" alt="Trail runner crossing golden autumn meadows toward a snowy peak" loading="lazy"></button>
+      <button type="button" data-go="photography"><img src="/photography/rainier.jpg" alt="Hiker photographing Mt. Rainier at sunrise, reflected in a lake" loading="lazy"></button>
+    </div>
+    <div class="home-more"><button type="button" class="home-btn" data-go="field">See field &amp; brand work →</button><button type="button" class="home-btn ghost" data-go="photography">See the photography →</button></div>
+  </section>
 
   <!-- ABOUT -->
   <div class="about-strip">
@@ -587,7 +620,7 @@
   <header class="ph-hero">
     <img src="/photography/sunsetpano.jpg" alt="Snowshoer on a snowy ridge under a blazing pink sunset with Mt. Baker on the horizon" decoding="async">
     <div class="ph-hero-shade"></div>
-    <div class="ph-hero-text"><span class="ph-kicker">Personal work</span><h1>Outdoor Photography</h1></div>
+    <div class="ph-hero-text"><span class="ph-kicker">Lifestyle &amp; Adventure</span><h1>Outdoor Photography</h1></div>
   </header>
   <section class="ph-section">
     <p class="section-desc">If you catch me in my free time, you’ll most likely find me outside. I’ve always felt at home in nature, and I love finding ways to explore, adventure, and connect with friends while I’m out there.<br><br>I bring a camera on almost every trip, and I shoot the same way I produce: looking for the real moments between people, and the fleeting beauty of changing light that will never fall the same way again. Below are some of my favorite frames from life in the great outdoors.</p>
@@ -619,6 +652,11 @@
       </div>
       <img src="/photography/swim.jpg" alt="Two swimmers wading into a sparkling mountain lake, backlit by the sun" loading="lazy" decoding="async" class="pg-wide">
     </div>
+  </section>
+  <section class="ph-portraits-section">
+    <div class="sig-label">Art-directed portrait shoots</div>
+    <p class="ph-portraits-note">Portrait sessions I art directed alongside our DP for two ABC News campaigns, <em>Dear Future Survivor</em> and <em>Protecting Pride: Club Q</em>, delivered as stills for the web, social and graphics.</p>
+    <div class="ph-portraits"><img src="/img/campaigns/dfs-zoe-touray.jpg" alt="Zoe Touray, Oxford High survivor" loading="lazy" decoding="async"><img src="/img/campaigns/clubq-svetlana-heim.jpg" alt="Svetlana Heim, Club Q survivor" loading="lazy" decoding="async"><img src="/img/campaigns/dfs-jazmin-cazares.jpg" alt="Jazmin Cazares, Robb Elementary" loading="lazy" decoding="async"><img src="/img/campaigns/clubq-adriana-vance.jpg" alt="Adriana Vance, who lost her son at Club Q" loading="lazy" decoding="async"><img src="/img/campaigns/dfs-heather-martin.jpg" alt="Heather Martin, Columbine survivor" loading="lazy" decoding="async"><img src="/img/campaigns/clubq-ashtin-gamblin.jpg" alt="Ashtin Gamblin, Club Q survivor" loading="lazy" decoding="async"><img src="/img/campaigns/dfs-dan-williams.jpg" alt="Dan Williams, Chardon High survivor" loading="lazy" decoding="async"><img src="/img/campaigns/clubq-tiara-latrice-kelley.jpg" alt="Tiara Latrice Kelley outside Club Q" loading="lazy" decoding="async"><img src="/img/campaigns/dfs-natalie-barden.jpg" alt="Natalie Barden, Sandy Hook" loading="lazy" decoding="async"><img src="/img/campaigns/clubq-charlene-slaugh.jpg" alt="Charlene Slaugh, Club Q survivor" loading="lazy" decoding="async"><img src="/img/campaigns/dfs-missy-jenkins-smith.jpg" alt="Missy Jenkins Smith, Heath High survivor" loading="lazy" decoding="async"><img src="/img/campaigns/clubq-wyatt-kent.jpg" alt="Wyatt Kent performing as Potted Plant" loading="lazy" decoding="async"></div>
   </section>
   <div class="ph-bleed"><img src="/photography/bluehour.jpg" alt="Ultralight tent pitched above an alpine lake beneath Mt. Baker at blue hour" loading="lazy" decoding="async"></div>
   <div class="ph-lightbox" id="ph-lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>
@@ -1148,7 +1186,7 @@ showPage('home');
 // ── Photography: lightbox + gentle fade-in ──
 (function(){
   var page = document.getElementById('photography-page'); if (!page) return;
-  var imgs = Array.prototype.slice.call(page.querySelectorAll('.photo-gallery img, .ph-bleed img, .ph-hero img'));
+  var imgs = Array.prototype.slice.call(page.querySelectorAll('.ph-hero img, .photo-gallery img, .ph-portraits img, .ph-bleed img'));
   var lb = document.getElementById('ph-lightbox'), lbImg = lb.querySelector('img'), lbCap = lb.querySelector('figcaption'), cur = 0, lastFocus = null;
   function show(i){ cur = (i + imgs.length) % imgs.length; lbImg.src = imgs[cur].currentSrc || imgs[cur].src; lbImg.alt = imgs[cur].alt; lbCap.textContent = imgs[cur].alt; }
   function open(i){ lastFocus = document.activeElement; show(i); lb.hidden = false; document.body.style.overflow = 'hidden'; lb.querySelector('.ph-lb-close').focus(); }
@@ -1163,8 +1201,24 @@ showPage('home');
   lb.addEventListener('touchend', function(e){ if (sx === null) return; var dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 50) show(cur + (dx < 0 ? 1 : -1)); sx = null; });
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function(es){ es.forEach(function(en){ if (en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } }); }, { rootMargin: '0px 0px -8% 0px' });
-    page.querySelectorAll('.photo-gallery > *, .ph-bleed').forEach(function(el){ el.classList.add('ph-fade'); io.observe(el); });
+    page.querySelectorAll('.photo-gallery > *, .ph-portraits-section, .ph-bleed').forEach(function(el){ el.classList.add('ph-fade'); io.observe(el); });
   }
+})();
+
+// ── Home: campaign tiles + photo strip link into the work ──
+(function(){
+  var box = document.getElementById('home-camps'); if (!box || typeof SIG_PROJECTS === 'undefined') return;
+  var esc = function(t){ return String(t||'').replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); };
+  box.innerHTML = SIG_PROJECTS.map(function(p){
+    return '<button type="button" class="sig-card" data-open="'+p.id+'" aria-label="View project: '+esc(p.title)+'"><img src="'+p.cover+'" alt="" loading="lazy"><span class="shade"></span>'+(p.hulu?'<span class="hulu-badge">Streaming on <b>hulu</b></span>':'')+'<span class="open">View project</span><span class="body"><span class="kicker">'+esc(p.award)+'</span><h3>'+esc(p.title)+'</h3><span class="scope">'+esc(p.scope)+'</span></span></button>';
+  }).join('');
+  box.addEventListener('click', function(e){
+    var b = e.target.closest('[data-open]'); if (!b) return;
+    showPage('field');
+    var card = document.querySelector('#field-page .sig-card[data-sig="'+b.dataset.open+'"]');
+    if (card) setTimeout(function(){ card.click(); }, 60);
+  });
+  document.querySelectorAll('#home-page [data-go]').forEach(function(b){ b.addEventListener('click', function(){ showPage(b.dataset.go); }); });
 })();
 </script>
 </body>
