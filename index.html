@@ -268,18 +268,46 @@
       .nav-btn{font-size:10px;letter-spacing:0.04em;}
     }
     /* ── PHOTOGRAPHY ── */
-    .photo-gallery{display:flex;flex-direction:column;gap:12px;max-width:1040px;margin:0 auto;}
-    #photography-page .section-desc{max-width:1040px;margin-left:auto;margin-right:auto;}
-    .photo-gallery img{display:block;width:100%;height:auto;object-fit:cover;border-radius:3px;background:var(--cream-dark);}
-    .pg-stack{display:grid;grid-template-columns:9fr 10fr;gap:12px;align-items:stretch;}
-    .pg-col{display:flex;flex-direction:column;gap:12px;}
+    #photography-page{overflow-x:clip;}
+    .ph-hero{position:relative;height:min(88vh,860px);min-height:460px;margin-top:72px;overflow:hidden;background:#1a1410;}
+    .ph-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 60%;}
+    .ph-hero-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,17,14,0) 50%,rgba(20,17,14,.55) 100%);}
+    .ph-hero-text{position:absolute;left:max(4vw,24px);bottom:clamp(28px,5vw,64px);color:#faf4e8;}
+    .ph-kicker{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.18em;text-transform:uppercase;opacity:.85;}
+    .ph-hero h1{font-family:'Playfair Display',serif;font-weight:900;font-size:clamp(40px,6vw,84px);line-height:1;letter-spacing:-.02em;margin:10px 0 0;color:#faf4e8;}
+    .ph-section{padding-top:clamp(48px,6vw,88px)!important;}
+    #photography-page .section-desc{max-width:760px;margin:0 auto clamp(40px,5vw,72px);}
+    .photo-gallery{display:flex;flex-direction:column;gap:clamp(10px,1.2vw,18px);max-width:1360px;margin:0 auto;}
+    .photo-gallery img,.ph-bleed img{display:block;width:100%;height:auto;object-fit:cover;border-radius:2px;background:var(--cream-dark);cursor:zoom-in;transition:filter .4s ease;}
+    .photo-gallery img:hover{filter:brightness(1.06);}
+    .pg-wide{aspect-ratio:3/2;}
+    .pg-stack{display:grid;grid-template-columns:9fr 10fr;gap:clamp(10px,1.2vw,18px);align-items:stretch;}
+    .pg-col{display:flex;flex-direction:column;gap:clamp(10px,1.2vw,18px);}
     .pg-col .pg-fill{flex:1 1 auto;height:0;min-height:0;object-position:center bottom;}
-    .pg-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}
-    .pg-trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;}
+    .pg-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,1.2vw,18px);}
+    .ph-bleed{margin-top:clamp(10px,1.2vw,18px);}
+    .ph-bleed img{border-radius:0;aspect-ratio:3200/1556;max-height:92vh;}
+    .ph-fade{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s ease;}
+    .ph-fade.in{opacity:1;transform:none;}
+    @media (prefers-reduced-motion:reduce){.ph-fade{opacity:1;transform:none;transition:none}}
+    .ph-lightbox{position:fixed;inset:0;z-index:2000;background:rgba(14,11,9,.94);display:flex;align-items:center;justify-content:center;}
+    .ph-lightbox[hidden]{display:none;}
+    .ph-lightbox figure{margin:0;max-width:92vw;max-height:90vh;display:flex;flex-direction:column;align-items:center;}
+    .ph-lightbox img{max-width:92vw;max-height:82vh;object-fit:contain;border-radius:2px;}
+    .ph-lightbox figcaption{margin-top:14px;max-width:720px;text-align:center;font-family:'Cormorant Garamond',serif;font-size:18px;line-height:1.4;color:rgba(250,244,232,.8);}
+    .ph-lightbox button{position:absolute;background:none;border:0;color:#faf4e8;cursor:pointer;font-size:44px;line-height:1;padding:12px 18px;opacity:.75;}
+    .ph-lightbox button:hover,.ph-lightbox button:focus-visible{opacity:1;}
+    .ph-lb-close{top:14px;right:16px;}
+    .ph-lb-prev{left:8px;top:50%;transform:translateY(-50%);}
+    .ph-lb-next{right:8px;top:50%;transform:translateY(-50%);}
     @media(max-width:768px){
-      .pg-stack,.pg-pair,.pg-trio{grid-template-columns:1fr;}
+      .pg-stack,.pg-pair{grid-template-columns:1fr;}
       .pg-col .pg-fill{flex:none;height:auto;aspect-ratio:4/3;}
-      #photography-page section{padding-top:calc(57px + 32px) !important;}
+      .ph-hero{margin-top:57px;height:70vh;}
+      .ph-hero img{object-position:16% 60%;}
+      .ph-hero h1{font-size:34px;}
+      .ph-bleed img{aspect-ratio:3/2;}
+      .ph-lb-prev,.ph-lb-next{top:auto;bottom:16px;transform:none;}
     }
   
     /* ── PREMIERE PLAYER ── */
@@ -556,25 +584,32 @@
 
 <!-- PHOTOGRAPHY -->
 <div id="photography-page" class="page">
-  <section style="padding-top:calc(72px + 72px);">
+  <header class="ph-hero">
+    <img src="/photography/sunsetpano.jpg" alt="Snowshoer on a snowy ridge under a blazing pink sunset with Mt. Baker on the horizon" decoding="async">
+    <div class="ph-hero-shade"></div>
+    <div class="ph-hero-text"><span class="ph-kicker">Personal work</span><h1>Outdoor Photography</h1></div>
+  </header>
+  <section class="ph-section">
     <p class="section-desc">If you catch me in my free time, you’ll most likely find me outside. I’ve always felt at home in nature, and I love finding ways to explore, adventure, and connect with friends while I’m out there.<br><br>I bring a camera on almost every trip, and I shoot the same way I produce: looking for the real moments between people, and the fleeting beauty of changing light that will never fall the same way again. Below are some of my favorite frames from life in the great outdoors.</p>
     <div class="photo-gallery">
       <div class="pg-stack">
-        <img src="/photography/rainier.jpg" alt="Hiker in a yellow jacket and red beanie photographing Mt. Rainier glowing pink at sunrise, reflected in a misty lake" decoding="async" style="aspect-ratio:2/3">
+        <img src="/photography/rainier.jpg" alt="Hiker in a yellow jacket and red beanie photographing Mt. Rainier glowing pink at sunrise, reflected in a misty lake" loading="lazy" decoding="async" style="aspect-ratio:2/3">
         <div class="pg-col">
           <img src="/photography/filmcam.jpg" alt="Laughing woman holding up a film camera and sunglasses on a sunlit bluff above the sea" loading="lazy" decoding="async" style="aspect-ratio:3/2">
           <img src="/photography/laughing.jpg" alt="Woman in a bucket hat and fleece laughing on the trail" loading="lazy" decoding="async" class="pg-fill">
         </div>
       </div>
-      <img src="/photography/campsite.jpg" alt="Friends cooking at a waterfront campsite at golden hour, tents glowing among the trees" loading="lazy" decoding="async" style="aspect-ratio:3/2">
-      <img src="/photography/trailrun.jpg" alt="Trail runner in a colorful jacket running through golden autumn meadows toward a distant snowy peak" loading="lazy" decoding="async" style="aspect-ratio:3/2">
-      <img src="/photography/summit.jpg" alt="Smiling woman sitting in her tent at a rocky summit camp above jagged peaks" loading="lazy" decoding="async" style="aspect-ratio:3/2">
-      <div class="pg-trio">
-        <img src="/photography/shuksan.jpg" alt="Silhouetted woman balancing on a ridge in front of Mt. Shuksan, mirrored in a pink twilight tarn" loading="lazy" decoding="async" style="aspect-ratio:3/2">
+      <img src="/photography/campsite.jpg" alt="Friends cooking at a waterfront campsite at golden hour, tents glowing among the trees" loading="lazy" decoding="async" class="pg-wide">
+      <div class="pg-pair">
+        <img src="/photography/trailrun.jpg" alt="Trail runner in a colorful jacket running through golden autumn meadows toward a distant snowy peak" loading="lazy" decoding="async" style="aspect-ratio:3/2">
+        <img src="/photography/summit.jpg" alt="Smiling woman sitting in her tent at a rocky summit camp above jagged peaks" loading="lazy" decoding="async" style="aspect-ratio:3/2">
+      </div>
+      <img src="/photography/shuksan.jpg" alt="Silhouetted woman balancing on a ridge in front of Mt. Shuksan, mirrored in a pink twilight tarn" loading="lazy" decoding="async" class="pg-wide">
+      <div class="pg-pair">
         <img src="/photography/dunes.jpg" alt="Lone hiker crossing rippled golden sand dunes at sunset" loading="lazy" decoding="async" style="aspect-ratio:3/2">
         <img src="/photography/dolomites.jpg" alt="Lone hiker on a grassy ridge under towering storm clouds in the Dolomites" loading="lazy" decoding="async" style="aspect-ratio:3/2">
       </div>
-      <img src="/photography/larch.jpg" alt="Hiker in a red jacket framed by golden larch branches dusted with fresh snow" loading="lazy" decoding="async" style="aspect-ratio:16/9">
+      <img src="/photography/larch.jpg" alt="Hiker in a red jacket framed by golden larch branches dusted with fresh snow" loading="lazy" decoding="async" class="pg-wide" style="aspect-ratio:16/9">
       <div class="pg-stack">
         <img src="/photography/climbers.jpg" alt="Two climbers silhouetted on a steep rock face above a forested valley" loading="lazy" decoding="async" style="aspect-ratio:2/3">
         <div class="pg-col">
@@ -582,11 +617,16 @@
           <img src="/photography/bike.jpg" alt="Mountain biker riding a gravel road toward a huge Dolomite rock wall" loading="lazy" decoding="async" class="pg-fill" style="object-position:center center">
         </div>
       </div>
-      <img src="/photography/swim.jpg" alt="Two swimmers wading into a sparkling mountain lake, backlit by the sun" loading="lazy" decoding="async" style="aspect-ratio:3/2">
-      <img src="/photography/bluehour.jpg" alt="Ultralight tent pitched above an alpine lake beneath Mt. Baker at blue hour" loading="lazy" decoding="async" style="aspect-ratio:3200/1556">
-      <img src="/photography/sunsetpano.jpg" alt="Snowshoer on a snowy ridge under a blazing pink sunset with Mt. Baker on the horizon" loading="lazy" decoding="async" style="aspect-ratio:3200/1826">
+      <img src="/photography/swim.jpg" alt="Two swimmers wading into a sparkling mountain lake, backlit by the sun" loading="lazy" decoding="async" class="pg-wide">
     </div>
   </section>
+  <div class="ph-bleed"><img src="/photography/bluehour.jpg" alt="Ultralight tent pitched above an alpine lake beneath Mt. Baker at blue hour" loading="lazy" decoding="async"></div>
+  <div class="ph-lightbox" id="ph-lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>
+    <button type="button" class="ph-lb-close" aria-label="Close">×</button>
+    <button type="button" class="ph-lb-prev" aria-label="Previous photo">‹</button>
+    <figure><img alt=""><figcaption></figcaption></figure>
+    <button type="button" class="ph-lb-next" aria-label="Next photo">›</button>
+  </div>
 </div>
 
 <footer>
@@ -1104,6 +1144,28 @@ buildSlideshow('remote-slideshow', getThumbs(videos.remote));
 
 // Show home page on load
 showPage('home');
+
+// ── Photography: lightbox + gentle fade-in ──
+(function(){
+  var page = document.getElementById('photography-page'); if (!page) return;
+  var imgs = Array.prototype.slice.call(page.querySelectorAll('.photo-gallery img, .ph-bleed img, .ph-hero img'));
+  var lb = document.getElementById('ph-lightbox'), lbImg = lb.querySelector('img'), lbCap = lb.querySelector('figcaption'), cur = 0, lastFocus = null;
+  function show(i){ cur = (i + imgs.length) % imgs.length; lbImg.src = imgs[cur].currentSrc || imgs[cur].src; lbImg.alt = imgs[cur].alt; lbCap.textContent = imgs[cur].alt; }
+  function open(i){ lastFocus = document.activeElement; show(i); lb.hidden = false; document.body.style.overflow = 'hidden'; lb.querySelector('.ph-lb-close').focus(); }
+  function close(){ lb.hidden = true; document.body.style.overflow = ''; if (lastFocus) lastFocus.focus(); }
+  imgs.forEach(function(im, i){ im.tabIndex = 0; im.addEventListener('click', function(){ open(i); }); im.addEventListener('keydown', function(e){ if (e.key === 'Enter') open(i); }); });
+  lb.querySelector('.ph-lb-close').addEventListener('click', close);
+  lb.querySelector('.ph-lb-prev').addEventListener('click', function(){ show(cur - 1); });
+  lb.querySelector('.ph-lb-next').addEventListener('click', function(){ show(cur + 1); });
+  lb.addEventListener('click', function(e){ if (e.target === lb) close(); });
+  document.addEventListener('keydown', function(e){ if (lb.hidden) return; if (e.key === 'Escape') close(); if (e.key === 'ArrowLeft') show(cur - 1); if (e.key === 'ArrowRight') show(cur + 1); });
+  var sx = null; lb.addEventListener('touchstart', function(e){ sx = e.touches[0].clientX; }, {passive:true});
+  lb.addEventListener('touchend', function(e){ if (sx === null) return; var dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 50) show(cur + (dx < 0 ? 1 : -1)); sx = null; });
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(es){ es.forEach(function(en){ if (en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } }); }, { rootMargin: '0px 0px -8% 0px' });
+    page.querySelectorAll('.photo-gallery > *, .ph-bleed').forEach(function(el){ el.classList.add('ph-fade'); io.observe(el); });
+  }
+})();
 </script>
 </body>
 </html>
