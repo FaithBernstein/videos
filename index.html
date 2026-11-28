@@ -334,8 +334,7 @@
     .sig{margin:8px 0 64px;}
     .sig-label{font-family:'DM Mono',monospace;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--terracotta);margin-bottom:18px;display:flex;align-items:center;gap:16px;}
     .sig-label::after{content:'';flex:1;height:1px;background:rgba(138,74,42,.3);}
-    .sig-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;}
-    @media (max-width:1100px){.sig-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    .sig-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;}
     .sig-card{position:relative;display:block;width:100%;aspect-ratio:16/10;border:0;padding:0;border-radius:6px;overflow:hidden;cursor:pointer;background:#14110e;text-align:left;}
     .sig-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1s ease;}
     .sig-card:hover img{transform:scale(1.04);}
@@ -468,7 +467,7 @@
 
     /* ── HOME: SELECTED WORK ── */
     .home-work{padding:clamp(48px,6vw,88px) max(4vw,24px) clamp(56px,6vw,96px);max-width:1440px;margin:0 auto;}
-    .home-camps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;}
+    .home-camps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;}
     .home-camps .sig-card{aspect-ratio:16/10;}
     .home-photos{display:grid;grid-template-columns:1.5fr 1fr 1fr .67fr;gap:12px;height:clamp(200px,22vw,320px);}
     .home-photos button{all:unset;cursor:pointer;overflow:hidden;border-radius:2px;display:block;}
@@ -482,7 +481,7 @@
     .ph-portraits-note{max-width:760px;font-family:'Cormorant Garamond',serif;font-size:19px;line-height:1.5;color:#3d342b;margin:0 0 24px;}
     .ph-portraits{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(8px,1vw,14px);max-width:1360px;}
     .ph-portraits img{width:100%;aspect-ratio:1;object-fit:cover;display:block;border-radius:2px;cursor:zoom-in;background:var(--cream-dark);}
-    @media(max-width:1000px){.home-camps{grid-template-columns:1fr 1fr}.ph-portraits{grid-template-columns:repeat(4,minmax(0,1fr))}}
+    @media(max-width:1000px){.ph-portraits{grid-template-columns:repeat(4,minmax(0,1fr))}}
     @media(max-width:700px){.home-camps{grid-template-columns:1fr}.home-photos{grid-template-columns:1fr 1fr;height:auto}.home-photos button{aspect-ratio:1}.ph-portraits{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
     /* ── HOME HERO OVERLAY ── */
@@ -502,6 +501,8 @@
       .hero-over{inset:0;background:linear-gradient(0deg,rgba(14,11,9,.85) 0%,rgba(14,11,9,.25) 55%,rgba(14,11,9,0) 75%);}
       .hero-copy h1{font-size:38px;}
     }
+    .video-card-award.thread{background:#2e4a1e;color:#eef3e6;}
+    .brand-roster{font-family:'Cormorant Garamond',serif;font-size:19px;line-height:1.5;color:#3d342b;margin:0 0 24px;max-width:820px;}
 </style>
 <!-- Vercel Web Analytics (enable in the Vercel project's Analytics tab) -->
 <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
@@ -534,7 +535,7 @@
     <div class="hero-over">
       <div class="hero-copy">
         <h1>Faith Bernstein</h1>
-        <p class="hero-pitch">Producer &amp; director: outdoor, sports and brand storytelling</p>
+        <p class="hero-pitch">Seattle-based producer &amp; director: outdoor, running and brand storytelling</p>
         <p class="hero-creds"><span>Emmy &amp; Murrow winner</span> · <span>Webby &amp; GLAAD nominee</span> · <span>Streaming on Hulu</span> · <span>1B+ views</span></p>
         <div class="hero-btns"><button type="button" class="home-btn light" data-go="field">View work</button><button type="button" class="home-btn ghost light" data-go="photography">Photography</button></div>
       </div>
@@ -582,7 +583,7 @@
       <p>I made my first video in high school, advocating for bike lanes along our school's main road. It was a small project (with shaky footage and that all-too-familiar iMovie stock music) but it actually helped get the lanes built and showed me early on the power of video storytelling to make a difference in the real world.</p>
       <p>Since then, I have been pitching, producing, and editing videos that have reached over a billion viewers. I have done editorial work at ABC News, Good Morning America, and Group Nine Media, along with branded storytelling for clients like Coach and New Balance. Across all of it, the goal has stayed the same: to make work that people feel, not just watch.</p>
       <p>A growing focus of my work has been outdoor storytelling, especially running, endurance, and the human spirit that shows up in those environments. I am drawn to the moments where people push beyond what they thought they could do and how those experiences connect back to something universal.</p>
-      <p>I've worked across the entire lifecycle of production, in high-impact breaking news moments to artistic evergreen productions from pitch to publish, including all the coordination, communication, relationship building and technical execution needed to get it done. I like to nerd out on why something performed well, dissect the opening and momentum of a piece, and find a way to knit strategy and strong storytelling together.</p>
+      <p>For brand teams, I'm the person who turns a concept into a finished shoot: casting real people, scouting and permitting locations, building schedules and budgets, and delivering video and stills that feel true to the brand. I also like to nerd out on why something performed well, and on the opening seconds and momentum that keep people watching.</p>
       <p>Outside of work, I am usually outdoors with a camera in hand, hiking, running, rockhounding (ask me about this!), swimming in alpine lakes, biking around Seattle, or practicing on the pottery wheel.</p>
 
     </div>
@@ -617,12 +618,13 @@
       <path d="M73 95 C88 82 104 74 121 72" stroke="#8a4a2a" stroke-width="0.9" stroke-linecap="round"/>
       <path d="M73 70 C88 58 103 51 119 50" stroke="#8a4a2a" stroke-width="0.9" stroke-linecap="round"/>
     </svg>
-    <p class="section-desc">The videos below were produced in the field or at the studio, working directly with subjects, with a few desk-produced documentaries in the mix. As producer, I handle everything from pre-production through final cut: researching and sourcing characters, coordinating gear, managing logistics, and setting the editorial and visual direction.<br><br>On location, I'm often behind a camera myself, or working closely with a DP. I ask the questions that get people to say the thing they've never said on camera, and I make sure we leave with everything we need for the edit. Most importantly, I prioritize the well-being of every subject, making sure they feel safe, supported, and heard throughout the process.<br><br>Many of these stories take on the biggest issues of our time, gun violence, climate change, racism, and try to make them feel personal.</p>
+    <p class="section-desc">The videos below were produced in the field or at the studio, working directly with subjects, with a few desk-produced documentaries in the mix. As producer, I handle everything from pre-production through final cut: researching and sourcing characters, coordinating gear, managing logistics, and setting the editorial and visual direction. I run productions end to end: crews, permits, talent, travel and weather calls, so creative teams can focus on the story.<br><br>On location, I'm often behind a camera myself, or working closely with a DP. I ask the questions that get people to say the thing they've never said on camera, and I make sure we leave with everything we need for the edit. Most importantly, I prioritize the well-being of every subject, making sure they feel safe, supported, and heard throughout the process.<br><br>Many of these stories take on the biggest issues of our time, gun violence, climate change, racism, and try to make them feel personal.</p>
     <div class="section-meta">
       <div class="views-legend">▶ Views<span class="views-legend-sub">views across all platforms</span></div>
     </div>
     <div class="video-grid" id="field-grid"></div>
     <div class="sig-label" style="margin-top:72px;">Branded content</div>
+    <p class="brand-roster">Through Shearwater Films (2015–2017): New Balance, Coach, Samsung, NBA China, VICE, United Way and AFROPUNK.</p>
     <div class="video-grid" id="field-branded-grid"></div>
   </section>
 </div>
@@ -630,7 +632,7 @@
 <!-- REMOTE -->
 <div id="remote-page" class="page">
   <section style="padding-top:calc(72px + 72px);">
-    <p class="section-desc" style="margin-bottom:18px;">The videos below were produced entirely remotely.</p>
+    <p class="section-desc" style="margin-bottom:18px;">Fast, remote and built for social: from pitch to publish in as little as two days, reaching millions.</p>
     <p class="section-desc">As producer, I found and pitched subjects, conducted video interviews, acquired and cleared footage, and scripted and edited each piece to fit brand guidelines. My goal is always to stay true to each person's story and share their mission or accomplishment with a broad audience on social media. These videos often reach millions of viewers, but to me, the real impact is in how they change what people believe is possible, for others and for themselves.</p>
     <div class="section-meta">
       <div class="views-legend">▶ Views<span class="views-legend-sub">views across all platforms</span></div>
@@ -703,7 +705,7 @@
     <path d="M40 22 C50 16 60 13 71 13" stroke="#8a7f74" stroke-width="0.8" stroke-linecap="round"/>
   </svg>
   <div class="footer-name">Faith Bernstein</div>
-  <div class="footer-copy">2026 · Video Producer · Seattle</div>
+  <div class="footer-copy">2026 · Producer &amp; Director · Seattle</div>
   <div class="footer-links">
     <a href="/cdn-cgi/l/email-protection#eb8d8a829f83ab8e938a869b878ec5888486">Email</a>
     <a href="#" target="_blank">LinkedIn</a>
@@ -732,12 +734,12 @@ var videos = {
     { headline: "Meet the 89-Year-Old Puerto Rican Owner of NYC's Oldest Music Store", role: "Director, Lead Producer, Editor", views: "1M Views", award: "", link: "https://www.youtube.com/watch?v=BX0k_h6vXYo" },
     { headline: "\"Forgotten Collateral Damage\": The Stories You Didn't See in 'Oppenheimer'", role: "Director, Producer, Editor", views: "", award: "Deadline Award Nominee", link: "https://youtu.be/U_k2n9MCzDI" },
     { headline: "Record-Breaking: 2 Women Are Setting the Pace for an Amazing Marathon Feat", role: "Producer, Editor", views: "", award: "", thumb: "/img/thumbs/record-breaking-marathon.jpg", link: "https://www.youtube.com/watch?v=vIouVy9yjPc" },
-    { headline: "Black-Owned Coffee Company on a Mission to Increase Diversity in the Outdoors", role: "Director, Producer, Camera, Editor", views: "", award: "", link: "https://www.youtube.com/watch?v=Xt2SPXiIYpA" },
+    { headline: "Black-Owned Coffee Company on a Mission to Increase Diversity in the Outdoors", role: "Director, Producer, Camera, Editor", views: "", thread: "Outdoors for everyone", award: "", link: "https://www.youtube.com/watch?v=Xt2SPXiIYpA" },
     { headline: "The Disheartening Experience of Waiting for a Kidney", role: "Producer, Camera, Editor", views: "", award: "The Atlantic Editor's Pick", thumb: "/img/thumbs/kidney.jpg", link: "https://vimeo.com/176664703" },
-    { headline: "Indigenous Basketball League", role: "Director, Producer, Camera, Editor", views: "", award: "", link: "https://www.youtube.com/watch?v=PG1t8cbC6QM" },
+    { headline: "Indigenous Basketball League", role: "Director, Producer, Camera, Editor", views: "", thread: "Outdoors for everyone", award: "", link: "https://www.youtube.com/watch?v=PG1t8cbC6QM" },
     { headline: "Meet the Model Who Calls Herself a Real Life Bratz Doll", role: "Director, Editor", views: "", award: "", link: "https://www.youtube.com/watch?v=WaF9iic-Wkw" },
     { headline: "We Asked Marie Kondo to Fold a Bag of Potato Chips...", role: "Producer, Camera, Editor", views: "2M+ Views", award: "", link: "https://www.youtube.com/watch?v=3_ObiS4X7Go" },
-    { headline: "Meet the Hockey Team Made Up Entirely of Trans and Nonbinary Athletes", role: "Director, Producer, Camera, Editor", views: "", award: "", link: "https://www.youtube.com/watch?v=Ws0fWrOazoQ" },
+    { headline: "Meet the Hockey Team Made Up Entirely of Trans and Nonbinary Athletes", role: "Director, Producer, Camera, Editor", views: "", thread: "Outdoors for everyone", award: "", link: "https://www.youtube.com/watch?v=Ws0fWrOazoQ" },
     { headline: "11-Year-Old Amputee Runs His Dream Races, Disney's Star Wars 5K", role: "Producer, Camera, Editor", views: "1M+ Views", award: "", link: "https://www.youtube.com/watch?v=evx2dBUGjd8" },
     { headline: "Gun Violence Killed Her Daughter. Now This Chicago Mom Is Fighting Urban Terrorism", role: "Director, Producer, Editor", views: "", award: "", link: "https://www.youtube.com/watch?v=ObTFhYvtkaI" },
     { headline: "The Beaver Believers", role: "Post-Production Intern", views: "", award: "BANFF Film Festival Official Selection", thumb: "/img/thumbs/beaver-believers.jpg", link: "https://www.youtube.com/watch?v=FQbVxvYygvk" }
@@ -751,8 +753,8 @@ var videos = {
     { headline: "Rescued Magpie Helps Woman Believe in Herself Again", role: "Producer, Editor, Graphics", views: "47M Views", award: "", thumb: "/img/thumbs/magpie.jpg", link: "https://www.facebook.com/watch/?ref=embed_video&v=1748094518604860" },
     { headline: "National Park Rangers Speak Out on Mass Layoffs, Impact to Visitors", role: "Producer, Editor", views: "", award: "", thumb: "/img/thumbs/park-rangers.jpg", link: "https://www.facebook.com/watch/?ref=embed_video&v=1808553756664015" },
     { headline: "1 Year after Shark Attack, Ali Truwit Is Preparing to Swim in Paralympics", role: "Producer, Editor", views: "", award: "", link: "https://www.youtube.com/watch?v=LsWSSCbczQc" },
-    { headline: "How Two Friends Started a Size-Inclusive Cycling Group, 'All Bodies on Bikes'", role: "Producer, Editor", views: "", award: "", thumb: "/img/thumbs/all-bodies-on-bikes.jpg", link: "https://www.youtube.com/watch?v=BtQAkCxgwwY" },
-    { headline: "Meet the Black Skydiver Behind the Social Media Movement to Diversify the Outdoors", role: "Producer, Editor", views: "", award: "", thumb: "/img/thumbs/black-skydiver.jpg", link: "https://www.youtube.com/watch?v=ul9db2qbbbg" },
+    { headline: "How Two Friends Started a Size-Inclusive Cycling Group, 'All Bodies on Bikes'", role: "Producer, Editor", views: "", thread: "Outdoors for everyone", award: "", thumb: "/img/thumbs/all-bodies-on-bikes.jpg", link: "https://www.youtube.com/watch?v=BtQAkCxgwwY" },
+    { headline: "Meet the Black Skydiver Behind the Social Media Movement to Diversify the Outdoors", role: "Producer, Editor", views: "", thread: "Outdoors for everyone", award: "", thumb: "/img/thumbs/black-skydiver.jpg", link: "https://www.youtube.com/watch?v=ul9db2qbbbg" },
     { headline: "How This Woman's Epic High Diving Has Brought Her to a Place of Self-Love", role: "Producer, Editor", views: "", award: "", thumb: "/img/thumbs/high-diving.jpg", link: "https://www.youtube.com/watch?v=lsoPy5ZbhoI" },
     { headline: "Retiring UCLA Gymnastics Coach Sees Bright Future for Sport", role: "Editor", views: "", award: "", thumb: "/img/thumbs/ucla-gymnastics.jpg", link: "https://www.youtube.com/watch?v=UReqNCEwIys" }
   ],
@@ -774,10 +776,11 @@ function isHighViews(views) {
 }
 function makeCard(v) {
   var awardsHtml = '';
-  if (v.award) {
-    var awardList = v.award.split(';');
+  if (v.award || v.thread) {
+    var awardList = v.award ? v.award.split(';') : [];
     awardsHtml = '<div class="video-card-awards">' +
       awardList.map(function(a){ return '<span class="video-card-award">'+a.trim()+'</span>'; }).join('') +
+      (v.thread ? '<span class="video-card-award thread">'+v.thread+'</span>' : '') +
     '</div>';
   }
   var viewsHtml = v.views ? '<div class="video-card-views">'+v.views+'</div>' : '';
@@ -967,6 +970,32 @@ document.addEventListener('click', function(ev){ if (ev.target.closest('.nav-btn
 // ── Signature Projects (Field Production) ──
 var SIG_PROJECTS = [
   {
+    id: 'endurance',
+    kicker: 'ABC News · Good Morning America',
+    title: "Endurance: Stories of Going Further",
+    sub: "Running and endurance stories about people pushing past what they thought possible",
+    role: "Producer · Editor",
+    cover: "/img/thumbs/arizona.jpg",
+    scope: "6 stories · running & endurance",
+    stats: [["20M+","views across platforms"],["6","stories"],["2 days","pitch to publish"]],
+    desc: "A run of running and endurance stories, from a 250-mile desert ultramarathon to the last runner across the NYC Marathon finish line. Each one found, pitched and turned around fast, and built to make millions of people feel the effort.",
+    myrole: [
+      "Found and pitched each runner, often within days of their finish",
+      "Interviewed athletes and sourced and cleared race footage",
+      "Scripted and edited for social, turning around the Arizona 250 story within 2 days of the record for 10M views, 200K likes and 30K shares"
+    ],
+    lead: ["GE8YaH8YnoI","This woman just made ultramarathon history in a 56-hour, 250-mile run in Arizona","tall"],
+    videos: [
+      ["tzK-LmXpy8s","Woman shatters Appalachian Trail speed record","","9M views"],
+      ["xJelbbYF9z8","This might be the greatest comeback in ultramarathon history"],
+      ["https://www.instagram.com/reels/DQulQweDQQs/","Last runner to finish the NYC Marathon shares her journey to triumph","","500K views · Watch on Instagram \u2197"],
+      ["vIouVy9yjPc","Record-breaking: 2 women are setting the pace for an amazing marathon feat"],
+      ["evx2dBUGjd8","11-year-old amputee runs his dream races at Disney's Star Wars 5K","","1M+ views"]
+    ],
+    thumbs: { "https://www.instagram.com/reels/DQulQweDQQs/": "/img/thumbs/nyc-marathon-last-runner.jpg" },
+    award: "20M+ views across platforms"
+  },
+  {
     id: 'dfs',
     kicker: 'ABC News · Good Morning America · Dec 2022',
     title: "Dear Future Survivor",
@@ -1130,7 +1159,7 @@ var SIG_PROJECTS = [
       (p.link ? '<div class="sig-foot"><span></span><a href="'+p.link+'" target="_blank" rel="noopener">See the full package on GMA ↗</a></div>' : '');
     panel.classList.add('on');
     panel.querySelector('.sig-close').addEventListener('click', close);
-    panel.querySelector('.sig-poster').addEventListener('click', function(){ play(p, p.lead[0], p.lead[1]); });
+    panel.querySelector('.sig-poster').addEventListener('click', function(){ play(p, p.lead[0], p.lead[1], p.lead[2]); });
     panel.querySelectorAll('button.sig-vid').forEach(function(b){
       b.addEventListener('click', function(){ play(p, b.dataset.id, b.dataset.title, b.dataset.shape); panel.querySelector('.sig-player').scrollIntoView({behavior:'smooth', block:'center'}); });
     });
