@@ -512,6 +512,22 @@
     .brand-roster{font-family:'Cormorant Garamond',serif;font-size:19px;line-height:1.5;color:#3d342b;margin:0 0 24px;max-width:820px;}
     .hero-avail{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:rgba(250,244,232,.8);margin:16px 0 0;}
     a.home-btn{text-decoration:none;display:inline-block;}
+
+    /* ── BEHIND THE SCENES ── */
+    .bts-strip{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:14px;margin:8px 0 56px;}
+    .bts-strip figure,.ph-setup{margin:0;}
+    .bts-strip img{width:100%;aspect-ratio:1;object-fit:cover;display:block;border-radius:2px;}
+    .bts-strip .bts-wide img{aspect-ratio:1.6;}
+    .bts-strip figcaption,.ph-setup figcaption{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#6b5d4f;margin-top:8px;}
+    .ph-intro-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:40px;align-items:center;margin-bottom:28px;}
+    .ph-intro-row .ph-portraits-note{margin:0;}
+    .ph-setup{max-width:none;}
+    @media(max-width:768px){.ph-intro-row{grid-template-columns:1fr;gap:16px}}
+    .ph-setup img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;border-radius:2px;}
+    .about-strip-photo{display:flex;flex-direction:column;gap:0;height:auto!important;}
+    .about-strip-photo img{height:560px;}
+    .about-strip-photo img.about-trail{height:360px;object-position:center 30%;}
+    @media(max-width:768px){.bts-strip{grid-template-columns:1fr 1fr}.bts-strip .bts-wide{grid-column:1/-1}.bts-strip .bts-wide img{aspect-ratio:4/3}}
 </style>
 <!-- Vercel Web Analytics (enable in the Vercel project's Analytics tab) -->
 <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
@@ -585,7 +601,7 @@
   <!-- ABOUT -->
   <div class="about-strip">
     <div class="about-strip-photo">
-      <img src="/img/faith-headshot.jpg" alt="Faith Bernstein">
+      <img src="/img/faith-headshot.jpg" alt="Faith Bernstein"><img class="about-trail" src="/img/bts/shuksan-selfie.jpg" alt="Faith backpacking below Mt. Shuksan in fall" loading="lazy">
     </div>
     <div class="about-strip-text">
       <div class="about-strip-eyebrow">About Faith</div>
@@ -628,6 +644,11 @@
       <path d="M73 70 C88 58 103 51 119 50" stroke="#8a4a2a" stroke-width="0.9" stroke-linecap="round"/>
     </svg>
     <p class="section-desc">The videos below were produced in the field or at the studio, working directly with subjects, with a few desk-produced documentaries in the mix. As producer, I handle everything from pre-production through final cut: researching and sourcing characters, coordinating gear, managing logistics, and setting the editorial and visual direction. I also handle the parts of production people don't always see, like booking crews, getting permits, wrangling talent and travel, and coming up with a plan B when the weather doesn't cooperate.<br><br>On location, I'm often behind a camera myself, or working closely with a DP. I ask the questions that get people to say the thing they've never said on camera, and I make sure we leave with everything we need for the edit. Most importantly, I prioritize the well-being of every subject, making sure they feel safe, supported, and heard throughout the process.<br><br>Many of these stories take on the biggest issues of our time, gun violence, climate change, racism, and try to make them feel personal.</p>
+    <div class="bts-strip" id="field-bts">
+      <figure class="bts-wide"><img src="/img/bts/overlook.jpg" alt="Faith filming a subject in a yellow suit at a hilltop overlook" loading="lazy"><figcaption>On location</figcaption></figure>
+      <figure><img src="/img/bts/central-park.jpg" alt="Faith and a second shooter filming Chris Cooper in Central Park" loading="lazy"><figcaption>Two-camera shoot with Chris Cooper, Central Park</figcaption></figure>
+      <figure><img src="/img/bts/marathon.jpg" alt="Faith with camera gear at the NYC Marathon finish line" loading="lazy"><figcaption>NYC Marathon finish line</figcaption></figure>
+    </div>
     <div class="section-meta"></div>
     <div class="video-grid" id="field-grid"></div>
     <div class="sig-label" style="margin-top:72px;">Branded content</div>
@@ -686,7 +707,10 @@
   </section>
   <section class="ph-portraits-section">
     <div class="sig-label">Art-directed portrait shoots</div>
-    <p class="ph-portraits-note">Portrait sessions I art directed alongside our DP for two ABC News campaigns, <em>Dear Future Survivor</em> and <em>Protecting Pride: Club Q</em>, delivered as stills for the web, social and graphics.</p>
+    <div class="ph-intro-row">
+<p class="ph-portraits-note">Portrait sessions I art directed alongside our DP for two ABC News campaigns, <em>Dear Future Survivor</em> and <em>Protecting Pride: Club Q</em>, delivered as stills for the web, social and graphics.</p>
+      <figure class="ph-setup"><img src="/img/bts/portrait-setup.jpg" alt="Behind the scenes: a cinema camera records an interview while the DP shoots portraits by a lake" loading="lazy"><figcaption>Video and stills captured on the same shoot</figcaption></figure>
+    </div>
     <div class="ph-portraits"><img src="/img/campaigns/dfs-zoe-touray.jpg" alt="Zoe Touray, Oxford High survivor" loading="lazy" decoding="async"><img src="/img/campaigns/clubq-svetlana-heim.jpg" alt="Svetlana Heim, Club Q survivor" loading="lazy" decoding="async"><img src="/img/campaigns/dfs-jazmin-cazares.jpg" alt="Jazmin Cazares, Robb Elementary" loading="lazy" decoding="async"><img src="/img/campaigns/clubq-adriana-vance.jpg" alt="Adriana Vance, who lost her son at Club Q" loading="lazy" decoding="async"><img src="/img/campaigns/dfs-heather-martin.jpg" alt="Heather Martin, Columbine survivor" loading="lazy" decoding="async"><img src="/img/campaigns/clubq-ashtin-gamblin.jpg" alt="Ashtin Gamblin, Club Q survivor" loading="lazy" decoding="async"><img src="/img/campaigns/dfs-dan-williams.jpg" alt="Dan Williams, Chardon High survivor" loading="lazy" decoding="async"><img src="/img/campaigns/clubq-tiara-latrice-kelley.jpg" alt="Tiara Latrice Kelley outside Club Q" loading="lazy" decoding="async"><img src="/img/campaigns/dfs-natalie-barden.jpg" alt="Natalie Barden, Sandy Hook" loading="lazy" decoding="async"><img src="/img/campaigns/clubq-charlene-slaugh.jpg" alt="Charlene Slaugh, Club Q survivor" loading="lazy" decoding="async"><img src="/img/campaigns/dfs-missy-jenkins-smith.jpg" alt="Missy Jenkins Smith, Heath High survivor" loading="lazy" decoding="async"><img src="/img/campaigns/clubq-wyatt-kent.jpg" alt="Wyatt Kent performing as Potted Plant" loading="lazy" decoding="async"></div>
   </section>
   <div class="ph-bleed"><img src="/photography/bluehour.jpg" alt="Ultralight tent pitched above an alpine lake beneath Mt. Baker at blue hour" loading="lazy" decoding="async"></div>
