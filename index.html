@@ -542,14 +542,7 @@
     .home-btn{font-family:'DM Mono',monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;background:#14110e;color:#faf4e8;border:1px solid #14110e;border-radius:999px;padding:12px 20px;cursor:pointer;}
     .home-btn.ghost{background:none;color:#14110e;}
     .home-btn:hover{opacity:.85;}
-    .pg-run2 img{aspect-ratio:4/5;}
-    .pg-pair.pg-run2{grid-template-columns:repeat(3,minmax(0,1fr));}
-    @media(max-width:768px){.pg-pair.pg-run2{grid-template-columns:1fr}}
-    .pg-run{display:grid;grid-template-columns:1fr 2fr;gap:clamp(10px,1.2vw,18px);}
-    .pg-run img{width:100%;height:100%;object-fit:cover;display:block;}
-    .pg-run img:first-child{aspect-ratio:4/5;}
-    .pg-run img:last-child{object-position:center 40%;}
-    @media(max-width:768px){.pg-run{grid-template-columns:1fr}.pg-run img:last-child{aspect-ratio:16/10}}
+    .pg-run img{aspect-ratio:1/1;object-position:center 30%;}
     .ph-portraits-section{padding-top:clamp(40px,5vw,72px)!important;padding-bottom:clamp(24px,3vw,40px)!important;}
     .ph-portraits-note{max-width:760px;font-family:'Cormorant Garamond',serif;font-size:19px;line-height:1.5;color:#3d342b;margin:0 0 24px;}
     .ph-portraits{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(8px,1vw,14px);max-width:1360px;}
@@ -823,9 +816,9 @@
         <img src="/photography/dunes.jpg" alt="Lone hiker crossing rippled golden sand dunes at sunset" loading="lazy" decoding="async" style="aspect-ratio:3/2">
         <img src="/photography/dolomites.jpg" alt="Lone hiker on a grassy ridge under towering storm clouds in the Dolomites" loading="lazy" decoding="async" style="aspect-ratio:3/2">
       </div>
-      <div class="pg-run">
-        <img src="/photography/race/runner-elite.jpg" alt="Elite marathoner in an orange singlet, close on her face mid-stride" loading="lazy" decoding="async">
-        <img src="/photography/race/shoes-1.jpg" alt="Ground-level view of runners' shoes mid-stride, a neon green shoe in the foreground" loading="lazy" decoding="async">
+      <div class="pg-pair pg-run">
+        <img src="/photography/race/runner-elite.jpg" alt="Elite marathoner in an orange singlet mid-stride" loading="lazy" decoding="async">
+        <img src="/photography/race/runner-stride.jpg" alt="Smiling runner with locs in a red vest, mid-stride along the waterfront" loading="lazy" decoding="async">
       </div>
       <img src="/photography/larch.jpg" alt="Hiker in a red jacket framed by golden larch branches dusted with fresh snow" loading="lazy" decoding="async" class="pg-wide" style="aspect-ratio:16/9">
       <div class="pg-stack">
@@ -835,11 +828,7 @@
           <img src="/photography/bike.jpg" alt="Mountain biker riding a gravel road toward a huge Dolomite rock wall" loading="lazy" decoding="async" class="pg-fill" style="object-position:center center">
         </div>
       </div>
-      <div class="pg-pair pg-run2">
-        <img src="/photography/race/runner-ponytail.jpg" alt="Runner in pink, ponytail and ribbons flying, against the soft blue of the Sound" loading="lazy" decoding="async">
-        <img src="/photography/race/runner-stride.jpg" alt="Runner with long locs in a cap and arm sleeves, mid-stride along the waterfront path" loading="lazy" decoding="async">
-        <img src="/photography/race/runner-skyline.jpg" alt="Half marathoner in a green Skyline singlet, eyes on the course, with another runner behind him" loading="lazy" decoding="async">
-      </div>
+      <img src="/photography/race/shoes-1.jpg" alt="Ground-level view of runners' shoes mid-stride, a neon green shoe in the foreground" loading="lazy" decoding="async" class="pg-wide" style="aspect-ratio:16/9">
       <img src="/photography/swim.jpg" alt="Two swimmers wading into a sparkling mountain lake, backlit by the sun" loading="lazy" decoding="async" class="pg-wide">
     </div>
   </section>
