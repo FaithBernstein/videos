@@ -552,6 +552,11 @@
     .race-faces{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.2vw,18px);}
     .race-faces img{aspect-ratio:4/5;}
     @media(max-width:768px){.race-shoes{grid-template-columns:1fr}.race-faces{grid-template-columns:repeat(2,minmax(0,1fr))}.race-wide{aspect-ratio:3/2}}
+    .race-five{grid-template-columns:repeat(4,minmax(0,1fr));}
+    .race-five img{aspect-ratio:4/5;height:100%;}
+    .race-five .rf-crowd{grid-column:span 3;aspect-ratio:auto;object-position:center 45%;}
+    .race-five .rf-shoes{grid-column:span 2;aspect-ratio:auto;object-position:center 40%;}
+    @media(max-width:768px){.race-five{grid-template-columns:repeat(2,minmax(0,1fr))}.race-five .rf-crowd,.race-five .rf-shoes{grid-column:1 / -1;aspect-ratio:3/2}}
     .ph-portraits-section{padding-top:clamp(40px,5vw,72px)!important;padding-bottom:clamp(24px,3vw,40px)!important;}
     .ph-portraits-note{max-width:760px;font-family:'Cormorant Garamond',serif;font-size:19px;line-height:1.5;color:#3d342b;margin:0 0 24px;}
     .ph-portraits{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(8px,1vw,14px);max-width:1360px;}
@@ -839,23 +844,12 @@
   <section class="race-section">
     <div class="sig-label">Race day</div>
     <p class="ph-portraits-note race-note">Seattle Marathon, 2026. I spent race morning along the waterfront with two cameras: one down at shoe level, one on a long lens for faces.</p>
-    <div class="race-set">
-      <img src="/photography/race/race-crowd.jpg" alt="Half marathoners in costumes and race shirts running along Puget Sound, ferries and the Olympics behind" loading="lazy" decoding="async" class="race-wide">
-      <div class="race-shoes">
-        <img src="/photography/race/shoes-1.jpg" alt="Ground-level view of runners' shoes mid-stride, a neon green shoe in the foreground" loading="lazy" decoding="async">
-        <img src="/photography/race/shoes-2.jpg" alt="Compression socks and racing shoes striding past at ground level" loading="lazy" decoding="async">
-        <img src="/photography/race/shoes-3.jpg" alt="Three runners' bright shoes at ground level, one in a pink tutu" loading="lazy" decoding="async">
-      </div>
-      <div class="race-faces">
-        <img src="/photography/race/runner-elite.jpg" alt="Elite marathoner in an orange singlet, close on her face mid-stride" loading="lazy" decoding="async">
-        <img src="/photography/race/runner-friends.jpg" alt="Two half marathoners grinning as they run side by side along the water" loading="lazy" decoding="async">
-        <img src="/photography/race/runner-rei.jpg" alt="Runner in a rust rain jacket and green beanie striding along the waterfront path" loading="lazy" decoding="async">
-        <img src="/photography/race/runner-cheer.jpg" alt="Runner in a blue singlet pointing to the sky as he passes the grain terminal" loading="lazy" decoding="async">
-        <img src="/photography/race/runner-ponytail.jpg" alt="Runner in pink, ponytail flying, looking out over the Sound" loading="lazy" decoding="async">
-        <img src="/photography/race/runner-smile.jpg" alt="Bearded marathoner in a hydration vest smiling with the Olympics behind him" loading="lazy" decoding="async">
-        <img src="/photography/race/runner-half.jpg" alt="Half marathoner in the race shirt, focused, with runners blurred behind her" loading="lazy" decoding="async">
-        <img src="/photography/race/runner-tank.jpg" alt="Marathoner in a white tank and backwards cap, staring down the course" loading="lazy" decoding="async">
-      </div>
+    <div class="race-set race-five">
+      <img src="/photography/race/race-crowd.jpg" alt="Half marathoners in costumes and race shirts running along Puget Sound, ferries and the Olympics behind" loading="lazy" decoding="async" class="rf-crowd">
+      <img src="/photography/race/runner-elite.jpg" alt="Elite marathoner in an orange singlet, close on her face mid-stride" loading="lazy" decoding="async">
+      <img src="/photography/race/runner-friends.jpg" alt="Two half marathoners grinning as they run side by side along the water" loading="lazy" decoding="async">
+      <img src="/photography/race/shoes-1.jpg" alt="Ground-level view of runners' shoes mid-stride, a neon green shoe in the foreground" loading="lazy" decoding="async" class="rf-shoes">
+      <img src="/photography/race/runner-rei.jpg" alt="Runner in a rust rain jacket and green beanie striding along the waterfront path" loading="lazy" decoding="async">
     </div>
   </section>
   <section class="ph-portraits-section">
