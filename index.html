@@ -567,6 +567,9 @@
     .hw-card:hover .hw-title{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;}
     .hw-card:focus-visible{outline:2px solid var(--amber);outline-offset:4px;}
     .hero-skills{font-family:'DM Mono',monospace;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--amber-light);margin:14px 0 0;}
+    .pg-gear{display:grid;grid-template-columns:2fr 4.5fr;gap:clamp(10px,1.2vw,18px);}
+    .pg-gear img{height:100%;object-fit:cover;}
+    @media(max-width:768px){.pg-gear{grid-template-columns:1fr}}
 </style>
 <!-- Vercel Web Analytics (enable in the Vercel project's Analytics tab) -->
 <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
@@ -731,6 +734,11 @@
       <div class="pg-pair">
         <img src="/photography/trailrun.jpg" alt="Trail runner in a colorful jacket running through golden autumn meadows toward a distant snowy peak" loading="lazy" decoding="async" style="aspect-ratio:3/2">
         <img src="/photography/summit.jpg" alt="Smiling woman sitting in her tent at a rocky summit camp above jagged peaks" loading="lazy" decoding="async" style="aspect-ratio:3/2">
+      </div>
+      <img src="/photography/fall-lake.jpg" alt="Two hikers resting above a blue alpine lake with fall color and Mt. Rainier behind" loading="lazy" decoding="async" class="pg-wide">
+      <div class="pg-gear">
+        <img src="/photography/tent.jpg" alt="Tent and trail shoes at a mountain camp at sunset, with Mt. Baker glowing pink" loading="lazy" decoding="async">
+        <img src="/photography/saltflats.jpg" alt="Photographer on the Badwater salt flats in Death Valley at sunrise" loading="lazy" decoding="async">
       </div>
       <img src="/photography/shuksan.jpg" alt="Silhouetted woman balancing on a ridge in front of Mt. Shuksan, mirrored in a pink twilight tarn" loading="lazy" decoding="async" class="pg-wide">
       <div class="pg-pair">
