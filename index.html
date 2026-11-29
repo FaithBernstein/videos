@@ -576,6 +576,8 @@
     .work-bts img{width:100%;aspect-ratio:1;object-fit:cover;display:block;border-radius:2px;}
     .work-bts figcaption{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#6b5d4f;margin-top:8px;}
     @media(max-width:768px){.work-intro{grid-template-columns:1fr;gap:20px}.work-bts{max-width:320px}}
+    #home-page .home-work{padding-top:48px!important;}
+    .hw-collage img[src*="comeback"]{object-position:center center;}
 </style>
 <!-- Vercel Web Analytics (enable in the Vercel project's Analytics tab) -->
 <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
@@ -1341,7 +1343,7 @@ showPage('home');
   var esc = function(t){ return String(t||'').replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); };
   var dfs = SIG_PROJECTS.filter(function(p){ return p.id === 'dfs'; })[0];
   var tiles = [
-    { id: 'endurance', title: 'Running & Endurance', meta: '7 stories · 20M+ views', imgs: ['/img/thumbs/arizona.jpg','/img/thumbs/appalachian-trail.jpg','/img/thumbs/comeback.jpg'] },
+    { id: 'endurance', title: 'Running & Endurance', meta: '7 stories · 20M+ views', imgs: ['/img/thumbs/arizona.jpg','/img/thumbs/comeback.jpg','/img/thumbs/nyc-marathon-last-runner.jpg'] },
     { id: 'brand', title: 'Brand work', meta: 'New Balance · Coach · AFROPUNK', imgs: ['/branded/newbalance.jpg','/branded/coach.jpg','/branded/afropunk.jpg'] },
     { id: 'dfs', title: dfs ? dfs.title : 'Dear Future Survivor', meta: 'Webby nominee · 13 survivor letters', imgs: [dfs ? dfs.cover : ''] }
   ];
