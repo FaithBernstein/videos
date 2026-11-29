@@ -891,7 +891,7 @@ var YT_NOCC = '&cc_load_policy=0&iv_load_policy=3&enablejsapi=1&origin=' + encod
   videos.remote.forEach(function(v){ v.where = v.where || 'Remote'; });
   var all = videos.field.concat(videos.remote, extra);
   function pick(keys){ return keys.map(function(k){ var f = all.filter(function(v){ return v.headline.indexOf(k) > -1; })[0]; return f; }).filter(Boolean); }
-  all.push({ headline: "Once Unable to Walk, She's Now Running the New York City Marathon", role: "Producer, Editor", views: "", award: "", thumb: "/img/thumbs/shaunta-mae.jpg", link: "https://www.instagram.com/reels/DfKia7Kki5X/" });
+  all.push({ headline: "Once Unable to Walk, She's Now Running the New York City Marathon", role: "Producer, Editor", views: "", award: "", thumb: "/img/thumbs/shaunta-mae.jpg", link: "https://www.youtube.com/watch?v=2jlyqMVNW5M" });
   renderGrid('endurance-grid', pick(["Appalachian Trail","Greatest Comeback","Once Unable to Walk","Last Runner","Record-Breaking: 2 Women","11-Year-Old Amputee"]));
   renderGrid('outdoors-grid', pick(["Chris Cooper","Ali Truwit","Black-Owned Coffee","Black Skydiver","All Bodies on Bikes","Trans and Nonbinary","Indigenous Basketball","National Park Rangers","High Diving","Ultra-Rare Dwarfism"]));
   var dodo = [
@@ -990,7 +990,7 @@ renderGrid('home-grid', homeVideos);
 
 // ── Premiere player: clicking a card plays it at the top of its section ──
 var SQUARE_VIDEOS = ['1513673102100693','1695205090560470','zitHgGLENm0','BtQAkCxgwwY','ul9db2qbbbg','lsoPy5ZbhoI','1748094518604860'];
-var TALL_VIDEOS = ['LsWSSCbczQc'];
+var TALL_VIDEOS = ['LsWSSCbczQc','2jlyqMVNW5M'];
 function embedFor(url) {
   var m, shape = 'wide', src = null;
   if ((m = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([\w-]{11})/))) src = 'https://www.youtube-nocookie.com/embed/'+m[1]+'?autoplay=1&rel=0&playsinline=1'+YT_NOCC;
