@@ -565,6 +565,16 @@
     .hw-card:hover .hw-cta{color:var(--amber);border-color:var(--amber);}
     .hw-card:hover .hw-cta span{transform:translateX(4px);}
     .hw-card:hover .hw-title{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;}
+    .home-expand{margin-top:40px;padding-top:32px;border-top:1px solid rgba(0,0,0,.12);scroll-margin-top:96px;animation:premIn .45s ease;}
+    .home-expand[hidden]{display:none;}
+    .home-expand-bar{display:flex;justify-content:flex-end;margin-bottom:-8px;}
+    .home-expand-close{font-family:'DM Mono',monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink,#1a1410);background:transparent;border:1px solid rgba(0,0,0,.3);border-radius:999px;padding:9px 16px;cursor:pointer;}
+    .home-expand-close:hover{border-color:var(--amber);color:var(--amber);}
+    .home-expand .work-sec{margin-bottom:0;}
+    .home-expand #sig-panel{margin-top:0;}
+    .home-expand.sig .home-expand-bar{display:none;}
+    .hw-card.active .hw-title{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;}
+    .hw-card.active .hw-cta{color:var(--amber);border-color:var(--amber);}
     .hw-card:focus-visible{outline:2px solid var(--amber);outline-offset:4px;}
     .hero-skills{font-family:'DM Mono',monospace;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--amber-light);margin:14px 0 0;}
     .pg-gear{display:grid;grid-template-columns:2fr 4.5fr;gap:clamp(10px,1.2vw,18px);}
@@ -635,6 +645,7 @@
   <section class="home-work">
     <div class="sig-label">Selected work</div>
     <div class="home-camps" id="home-camps"></div>
+    <div class="home-expand" id="home-expand" hidden><div class="home-expand-bar"><button type="button" class="home-expand-close">Close ×</button></div><div class="home-expand-body"></div></div>
     <div class="sig-label" style="margin-top:56px">Outdoor photography</div>
     <div class="home-photos">
       <button type="button" data-go="photography"><img src="/photography/shuksan.jpg" alt="Silhouetted woman balancing on a ridge in front of Mt. Shuksan at pink twilight" loading="lazy"></button>
@@ -1353,13 +1364,37 @@ showPage('home');
       : '<span class="hw-single"><img src="'+t.imgs[0]+'" alt="" loading="lazy"></span>';
     return '<button type="button" class="hw-card" data-open="'+t.id+'" aria-label="View '+esc(t.title)+'">'+pics+'<span class="hw-title">'+esc(t.title)+'</span><span class="hw-meta">'+esc(t.meta)+'</span><span class="hw-cta">View project <span aria-hidden="true">→</span></span></button>';
   }).join('');
+  var ex = document.getElementById('home-expand'), exBody = ex.querySelector('.home-expand-body'), moved = null, current = null;
+  function restore(){
+    if (moved) { moved.ph.parentNode.insertBefore(moved.el, moved.ph); moved.ph.remove(); moved = null; }
+  }
+  function collapse(){
+    if (typeof stopPremieres === 'function') stopPremieres();
+    var sp = document.getElementById('sig-panel'); if (sp && sp.classList.contains('on')) { var ac = document.querySelector('.sig-card.active'); if (ac) ac.click(); }
+    restore(); ex.hidden = true; ex.classList.remove('sig'); current = null;
+    box.querySelectorAll('.hw-card').forEach(function(c){ c.classList.remove('active'); });
+  }
+  function borrow(el){
+    var ph = document.createComment('home-borrow'); el.parentNode.insertBefore(ph, el);
+    moved = { el: el, ph: ph }; exBody.appendChild(el);
+  }
+  exBody.addEventListener('click', function(e){ if (e.target.closest('.sig-close')) setTimeout(collapse, 0); });
+  ex.querySelector('.home-expand-close').addEventListener('click', function(){ var t = box.querySelector('.hw-card.active'); collapse(); if (t) t.scrollIntoView({behavior:'smooth', block:'center'}); });
   box.addEventListener('click', function(e){
     var b = e.target.closest('[data-open]'); if (!b) return;
-    showPage('field');
-    if (b.dataset.open === 'endurance' || b.dataset.open === 'brand') { var t = document.getElementById(b.dataset.open === 'brand' ? 'sec-brand' : 'sec-endurance'); setTimeout(function(){ t.scrollIntoView({behavior:'smooth'}); }, 60); return; }
-    var card = document.querySelector('#field-page .sig-card[data-sig="'+b.dataset.open+'"]');
-    if (card) setTimeout(function(){ card.click(); }, 60);
+    var id = b.dataset.open;
+    if (current === id) { collapse(); return; }
+    collapse(); current = id; b.classList.add('active'); ex.hidden = false;
+    if (id === 'endurance' || id === 'brand') {
+      borrow(document.getElementById(id === 'brand' ? 'sec-brand' : 'sec-endurance'));
+      ex.scrollIntoView({behavior:'smooth', block:'start'});
+    } else {
+      ex.classList.add('sig'); var sp = document.getElementById('sig-panel'); borrow(sp);
+      var card = document.querySelector('.sig-card[data-sig="'+id+'"]'); if (card) card.click();
+    }
   });
+  var _show = showPage;
+  showPage = function(id){ if (id !== 'home' && current) collapse(); return _show.apply(this, arguments); };
   document.querySelectorAll('#home-page [data-go]').forEach(function(b){ b.addEventListener('click', function(){ showPage(b.dataset.go); }); });
 })();
 </script>
