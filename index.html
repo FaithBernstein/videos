@@ -15,11 +15,11 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
   <style>
     :root {
-      --cobalt:#2e4a1e; --cobalt-light:#3d6128; --cobalt-pale:#e8f0e0;
+      --cobalt:#8a4a2a; --cobalt-light:#a85a33; --cobalt-pale:#f9ede7;
       --terracotta:#8a4a2a; --terracotta-light:#d4845a; --terracotta-pale:#f9ede7;
-      --amber:#cc8830; --amber-light:#e09f4a;
+      --amber:#cc8830; --amber-light:#e09f4a; --amber-text:#8f5a17;
       --black:#1c1410; --cream:#faf4e8; --cream-dark:#f0e8d8; --cream-mid:#f5eedf;
-      --white:#fdfaf5; --gray:#8a7f74; --gray-light:#b5aca3; --border:#e2d5c0;
+      --white:#fdfaf5; --gray:#6b5d4f; --gray-light:#b5aca3; --border:#e2d5c0;
     }
     *{margin:0;padding:0;box-sizing:border-box;}
     html{scroll-behavior:smooth;}
@@ -35,7 +35,7 @@
     .page.active{display:block;}
 
     /* ── CREDENTIAL BAR ── */
-    .cred-bar{background:#1a0e2e;display:flex;align-items:stretch;border-bottom:3px solid var(--amber);margin-top:72px;}
+    .cred-bar{background:#14110e;display:flex;align-items:stretch;border-bottom:3px solid var(--amber);margin-top:72px;}
     .cred-bar-badge{background:var(--amber);padding:8px 24px;border-right:3px solid rgba(255,255,255,0.15);flex-shrink:0;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:2;}
     .cred-bar-badge-number{font-family:'Cormorant Garamond',serif;font-size:52px;font-weight:600;color:var(--black);letter-spacing:-0.01em;line-height:1;white-space:nowrap;}
     .cred-bar-badge-label{font-size:8px;letter-spacing:0.2em;text-transform:uppercase;color:rgba(0,0,0,0.55);margin-top:1px;white-space:nowrap;}
@@ -53,7 +53,7 @@
     /* ── INTRO HERO ── */
     .intro-hero{background:var(--black);padding:14px 64px 12px;border-bottom:1px solid rgba(255,255,255,0.08);}
     .intro-bio-lede{font-family:'Playfair Display',serif;font-size:clamp(16px,1.5vw,21px);font-weight:700;color:var(--white);line-height:1.35;letter-spacing:-0.01em;margin:0;}
-    .intro-bio-lede em{color:var(--amber);font-style:normal;}
+    .intro-bio-lede em{color:var(--amber-text);font-style:normal;}
 
     /* ── VIDEO BLOCK ── */
     .intro-video-block{background:var(--black);padding:10px 64px 0;}
@@ -100,7 +100,7 @@
     .about-strip-photo{overflow:hidden;height:560px;}
     .about-strip-photo img{width:100%;height:100%;object-fit:cover;object-position:center top;}
     .about-strip-text{padding:72px 80px;display:flex;flex-direction:column;justify-content:center;}
-    .about-strip-eyebrow{font-size:10px;letter-spacing:0.22em;text-transform:uppercase;color:var(--amber);margin-bottom:20px;}
+    .about-strip-eyebrow{font-size:10px;letter-spacing:0.22em;text-transform:uppercase;color:var(--amber-text);margin-bottom:20px;}
     .about-strip-heading{font-family:'Playfair Display',serif;font-size:clamp(32px,4vw,56px);font-weight:900;letter-spacing:-0.02em;line-height:1.05;margin-bottom:28px;color:var(--black);}
     .about-strip-heading em{font-style:italic;color:var(--amber);font-family:'Cormorant Garamond',serif;font-weight:300;}
     .about-strip-text p{font-family:'Cormorant Garamond',serif;font-size:18px;line-height:1.9;color:#5a4f46;margin-bottom:16px;}
@@ -463,12 +463,12 @@
     .brand-info{padding:0 2px;}
     .brand-more{max-height:0;opacity:0;overflow:hidden;transition:max-height .35s ease,opacity .25s ease;}
     .brand-cell:hover .brand-more,.brand-cell:focus-within .brand-more,.brand-cell.open .brand-more{max-height:420px;opacity:1;}
-    .brand-hint{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#9a8b7c;margin-top:10px;transition:opacity .2s;}
+    .brand-hint{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#6b5d4f;margin-top:10px;transition:opacity .2s;}
     .brand-cell:hover .brand-hint,.brand-cell:focus-within .brand-hint,.brand-cell.open .brand-hint{opacity:0;height:0;margin:0;overflow:hidden;}
     @media (hover:none){.brand-hint{display:none}}
     .brand-title{font-family:'Playfair Display',serif;font-weight:900;font-size:20px;line-height:1.2;color:var(--ink,#14110e);}
     .brand-client{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#6b5d4f;margin-top:6px;}
-    .brand-h{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--amber);margin-top:14px;}
+    .brand-h{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--amber-text);margin-top:14px;}
     .brand-info p{margin:4px 0 0;font-family:'Cormorant Garamond',serif;font-size:18px;line-height:1.45;color:#3d342b;}
     .brand-grid .video-card-headline{display:none;}
 
@@ -508,7 +508,7 @@
       .hero-over{inset:0;background:linear-gradient(0deg,rgba(14,11,9,.85) 0%,rgba(14,11,9,.25) 55%,rgba(14,11,9,0) 75%);}
       .hero-copy h1{font-size:38px;}
     }
-    .video-card-award.thread{background:#2e4a1e;color:#eef3e6;}
+    .video-card-award.thread{background:#3d342b;color:#faf4e8;}
     .brand-roster{font-family:'Cormorant Garamond',serif;font-size:19px;line-height:1.5;color:#3d342b;margin:0 0 24px;max-width:820px;}
     .hero-avail{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:rgba(250,244,232,.8);margin:16px 0 0;}
     a.home-btn{text-decoration:none;display:inline-block;}
@@ -562,19 +562,19 @@
     .hw-collage img[src*="coach"]{object-position:88% center;}
     .hw-cta{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#14110e;margin-top:14px;padding-bottom:3px;border-bottom:1px solid #14110e;align-self:flex-start;transition:color .2s;}
     .hw-cta span{display:inline-block;transition:transform .25s ease;}
-    .hw-card:hover .hw-cta{color:var(--amber);border-color:var(--amber);}
+    .hw-card:hover .hw-cta{color:var(--amber-text);border-color:var(--amber-text);}
     .hw-card:hover .hw-cta span{transform:translateX(4px);}
     .hw-card:hover .hw-title{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;}
     .home-expand{margin-top:40px;padding-top:32px;border-top:1px solid rgba(0,0,0,.12);scroll-margin-top:96px;animation:premIn .45s ease;}
     .home-expand[hidden]{display:none;}
     .home-expand-bar{display:flex;justify-content:flex-end;margin-bottom:-8px;}
     .home-expand-close{font-family:'DM Mono',monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink,#1a1410);background:transparent;border:1px solid rgba(0,0,0,.3);border-radius:999px;padding:9px 16px;cursor:pointer;}
-    .home-expand-close:hover{border-color:var(--amber);color:var(--amber);}
+    .home-expand-close:hover{border-color:var(--amber-text);color:var(--amber-text);}
     .home-expand .work-sec{margin-bottom:0;}
     .home-expand #sig-panel{margin-top:0;}
     .home-expand.sig .home-expand-bar{display:none;}
     .hw-card.active .hw-title{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;}
-    .hw-card.active .hw-cta{color:var(--amber);border-color:var(--amber);}
+    .hw-card.active .hw-cta{color:var(--amber-text);border-color:var(--amber-text);}
     .hw-card:focus-visible{outline:2px solid var(--amber);outline-offset:4px;}
     .hero-skills{font-family:'DM Mono',monospace;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--amber-light);margin:14px 0 0;}
     .pg-gear{display:grid;grid-template-columns:2fr 4.5fr;gap:clamp(10px,1.2vw,18px);}
@@ -670,16 +670,16 @@
 
     </div>
     <svg style="position:absolute;bottom:0;right:80px;opacity:0.06;pointer-events:none;" width="260" height="300" viewBox="0 0 260 300" fill="none">
-      <path d="M130 290 C128 220 132 150 136 80 C138 55 139 30 137 10" stroke="#2e4a1e" stroke-width="1.6" stroke-linecap="round"/>
-      <path d="M135 220 C112 205 88 194 62 191" stroke="#2e4a1e" stroke-width="1.2" stroke-linecap="round"/>
-      <path d="M62 191 C82 183 99 170 113 154" stroke="#2e4a1e" stroke-width="0.9" stroke-linecap="round"/>
-      <path d="M134 190 C111 173 86 163 59 161" stroke="#2e4a1e" stroke-width="1.2" stroke-linecap="round"/>
-      <path d="M133 158 C112 143 89 134 65 133" stroke="#2e4a1e" stroke-width="1.2" stroke-linecap="round"/>
+      <path d="M130 290 C128 220 132 150 136 80 C138 55 139 30 137 10" stroke="#8a4a2a" stroke-width="1.6" stroke-linecap="round"/>
+      <path d="M135 220 C112 205 88 194 62 191" stroke="#8a4a2a" stroke-width="1.2" stroke-linecap="round"/>
+      <path d="M62 191 C82 183 99 170 113 154" stroke="#8a4a2a" stroke-width="0.9" stroke-linecap="round"/>
+      <path d="M134 190 C111 173 86 163 59 161" stroke="#8a4a2a" stroke-width="1.2" stroke-linecap="round"/>
+      <path d="M133 158 C112 143 89 134 65 133" stroke="#8a4a2a" stroke-width="1.2" stroke-linecap="round"/>
       <path d="M135 220 C158 205 181 194 206 191" stroke="#8a4a2a" stroke-width="1.2" stroke-linecap="round"/>
       <path d="M206 191 C187 183 172 170 160 154" stroke="#8a4a2a" stroke-width="0.9" stroke-linecap="round"/>
       <path d="M134 190 C157 173 181 163 206 161" stroke="#8a4a2a" stroke-width="1.2" stroke-linecap="round"/>
       <path d="M133 158 C156 143 179 134 203 133" stroke="#8a4a2a" stroke-width="1.2" stroke-linecap="round"/>
-      <path d="M132 126 C113 113 93 106 71 105" stroke="#2e4a1e" stroke-width="1.1" stroke-linecap="round"/>
+      <path d="M132 126 C113 113 93 106 71 105" stroke="#8a4a2a" stroke-width="1.1" stroke-linecap="round"/>
       <path d="M132 126 C151 113 170 106 191 105" stroke="#8a4a2a" stroke-width="1.1" stroke-linecap="round"/>
     </svg>
   </div>
@@ -690,11 +690,11 @@
 <div id="field-page" class="page">
   <section style="padding-top:calc(72px + 72px);">
     <svg style="position:absolute;top:32px;left:32px;opacity:0.07;pointer-events:none;" width="140" height="160" viewBox="0 0 140 160" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M70 155 C70 110 72 70 75 30" stroke="#2e4a1e" stroke-width="1.2" stroke-linecap="round"/>
-      <path d="M74 120 C58 108 42 100 24 98" stroke="#2e4a1e" stroke-width="0.9" stroke-linecap="round"/>
-      <path d="M24 98 C38 92 50 82 60 70" stroke="#2e4a1e" stroke-width="0.7" stroke-linecap="round"/>
-      <path d="M73 95 C57 82 40 74 22 72" stroke="#2e4a1e" stroke-width="0.9" stroke-linecap="round"/>
-      <path d="M73 70 C58 58 42 51 25 50" stroke="#2e4a1e" stroke-width="0.9" stroke-linecap="round"/>
+      <path d="M70 155 C70 110 72 70 75 30" stroke="#8a4a2a" stroke-width="1.2" stroke-linecap="round"/>
+      <path d="M74 120 C58 108 42 100 24 98" stroke="#8a4a2a" stroke-width="0.9" stroke-linecap="round"/>
+      <path d="M24 98 C38 92 50 82 60 70" stroke="#8a4a2a" stroke-width="0.7" stroke-linecap="round"/>
+      <path d="M73 95 C57 82 40 74 22 72" stroke="#8a4a2a" stroke-width="0.9" stroke-linecap="round"/>
+      <path d="M73 70 C58 58 42 51 25 50" stroke="#8a4a2a" stroke-width="0.9" stroke-linecap="round"/>
       <path d="M74 120 C89 108 104 100 120 98" stroke="#8a4a2a" stroke-width="0.9" stroke-linecap="round"/>
       <path d="M120 98 C107 92 96 82 87 70" stroke="#8a4a2a" stroke-width="0.7" stroke-linecap="round"/>
       <path d="M73 95 C88 82 104 74 121 72" stroke="#8a4a2a" stroke-width="0.9" stroke-linecap="round"/>
@@ -896,7 +896,7 @@ function makeCard(v) {
     '<div class="video-card">'+
       '<div class="video-thumb-inner">'+thumbHtml+'</div>'+
       '<div class="video-card-overlay"><div class="video-card-role">'+v.role+'</div></div>'+
-      '<div class="video-card-play"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M5 3l11 6-11 6V3z" fill="#2e4a1e"/></svg></div>'+
+      '<div class="video-card-play"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M5 3l11 6-11 6V3z" fill="#1c1410"/></svg></div>'+
       awardsHtml+
       '<a class="video-card-link" href="'+v.link+'" target="_blank" rel="noopener"></a>'+
       viewsHtml+
