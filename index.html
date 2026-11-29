@@ -670,7 +670,7 @@
     </div>
     <div class="work-sec" id="sec-brand">
       <div class="sig-label">Brand work</div>
-      <p class="brand-roster">Through Shearwater Films (2015–2017): New Balance, Coach, Samsung, NBA China, VICE, United Way and AFROPUNK.</p>
+      <p class="brand-roster">Through Shearwater Films: New Balance, Coach, Samsung, NBA China, VICE, United Way and AFROPUNK.</p>
       <div class="video-grid" id="field-branded-grid"></div>
     </div>
     <div class="work-sec" id="sec-campaigns"></div>
@@ -777,7 +777,7 @@ var videos = {
       brief: "A Chinese production company came to New York for a week-long Coach commercial shoot. The brief: be their local team and make the city work for them, from crew and permits to whatever the weather did.",
       myrole: "Helped crew up the shoot, secure permits and run shoot-day logistics all week, adjusting the schedule as the weather changed." },
     { headline: "Afropunk", role: "Producer", views: "", award: "", thumb: "/branded/afropunk.jpg", link: "/branded/afropunk.mp4",
-      project: "Afropunk Fest Brooklyn 2015: Day One", client: "AFROPUNK · Shearwater Films",
+      project: "Afropunk Fest Brooklyn: Day One", client: "AFROPUNK · Shearwater Films",
       brief: "A recap of day one of Afropunk Fest Brooklyn, turned around the same night. The goal was to make people who weren't there feel like they were, and make the people who were there want to share it.",
       myrole: "Produced the recap shoot, coordinating multiple camera operators to cover every angle and shuttling cards to the edit so the video was ready within 2 hours of the last set. Handled artist licensing, talent access and logistics across overlapping deadlines." }
   ],
@@ -1161,7 +1161,7 @@ var SIG_PROJECTS = [
   function thumb(p,id){ if (p.thumbs && p.thumbs[id]) return p.thumbs[id]; return id.indexOf('tt:')===0 ? p.cover : 'https://i.ytimg.com/vi/'+id+'/mqdefault.jpg'; }
   var wrap = document.createElement('div');
   wrap.className = 'sig';
-  wrap.innerHTML = '<div class="sig-label">Signature campaigns</div><div class="sig-cards">' +
+  wrap.innerHTML = '<div class="sig-label">Signature campaigns</div><p class="work-note">These are the bigger projects I led from the first idea to the final page. I found and cast the people, planned the shoots with lean crews, directed on location, and delivered the videos, portraits and web package together. The people in these stories trusted us with some of the hardest moments of their lives, so making sure they felt safe and heard always came first.</p><div class="sig-cards">' +
     SIG_PROJECTS.map(function(p){
       return '<button type="button" class="sig-card" data-sig="'+p.id+'" aria-label="View project: '+esc(p.title)+'">' +
         '<img src="'+p.cover+'" alt="" loading="lazy">'+(p.loop?'<video class="sig-loop" src="'+p.loop+'" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>':'')+'<span class="shade"></span>'+(p.hulu?'<span class="hulu-badge">Streaming on <b>hulu</b></span>':'')+'<span class="open">View project</span>' +
@@ -1302,7 +1302,7 @@ showPage('home');
 (function(){
   var box = document.getElementById('home-camps'); if (!box || typeof SIG_PROJECTS === 'undefined') return;
   var esc = function(t){ return String(t||'').replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); };
-  box.innerHTML = '<button type="button" class="sig-card" data-open="endurance" aria-label="View Running and Endurance"><img src="/img/thumbs/arizona.jpg" alt="" loading="lazy"><span class="shade"></span><span class="open">View project</span><span class="body"><span class="kicker">20M+ views across platforms</span><h3>Running &amp; Endurance</h3><span class="scope">6 stories · ultras, marathons and trail records</span></span></button>' + '<button type="button" class="sig-card" data-open="brand" aria-label="View brand work"><img src="/branded/newbalance.jpg" alt="" loading="lazy"><span class="shade"></span><span class="open">View project</span><span class="body"><span class="kicker">New Balance · Coach · AFROPUNK</span><h3>Brand work</h3><span class="scope">Shearwater Films · 2015\u20132017</span></span></button>' + SIG_PROJECTS.filter(function(p){ return p.id === 'dfs'; }).map(function(p){
+  box.innerHTML = '<button type="button" class="sig-card" data-open="endurance" aria-label="View Running and Endurance"><img src="/img/thumbs/arizona.jpg" alt="" loading="lazy"><span class="shade"></span><span class="open">View project</span><span class="body"><span class="kicker">20M+ views across platforms</span><h3>Running &amp; Endurance</h3><span class="scope">6 stories · ultras, marathons and trail records</span></span></button>' + '<button type="button" class="sig-card" data-open="brand" aria-label="View brand work"><img src="/branded/newbalance.jpg" alt="" loading="lazy"><span class="shade"></span><span class="open">View project</span><span class="body"><span class="kicker">New Balance · Coach · AFROPUNK</span><h3>Brand work</h3><span class="scope">Shearwater Films</span></span></button>' + SIG_PROJECTS.filter(function(p){ return p.id === 'dfs'; }).map(function(p){
     return '<button type="button" class="sig-card" data-open="'+p.id+'" aria-label="View project: '+esc(p.title)+'"><img src="'+p.cover+'" alt="" loading="lazy"><span class="shade"></span>'+(p.hulu?'<span class="hulu-badge">Streaming on <b>hulu</b></span>':'')+'<span class="open">View project</span><span class="body"><span class="kicker">'+esc(p.award)+'</span><h3>'+esc(p.title)+'</h3><span class="scope">'+esc(p.scope)+'</span></span></button>';
   }).join('');
   box.addEventListener('click', function(e){
