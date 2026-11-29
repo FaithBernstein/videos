@@ -719,17 +719,17 @@
     <div class="work-sec" id="sec-campaigns"></div>
     <div class="work-sec" id="sec-outdoors">
       <div class="sig-label">Outdoors &amp; people</div>
-      <p class="work-note">The outdoors has played such a big role in my life, and I want everyone to feel they belong there. I look for the people and stories that help make that true.</p>
+      <p class="work-note">The outdoors has played such a big role in my life, and I want everyone to feel they belong there. These stories reflect some of the people who are making space for others to have that sense of belonging.</p>
       <div class="video-grid" id="outdoors-grid"></div>
     </div>
     <div class="work-sec" id="sec-dodo">
       <div class="sig-label">The Dodo</div>
-      <p class="work-note">In a past life, I was an expert at making animal videos go viral. Like, really viral. In less than two years, I produced 350+ videos averaging 5M+ views each.</p>
+      <p class="work-note">In a past life, I was an expert at making animal videos go viral. In less than two years, I produced 350+ videos averaging 5M+ views each.</p>
       <div class="video-grid" id="dodo-grid"></div>
     </div>
     <div class="work-sec" id="sec-more">
       <div class="sig-label">More stories</div>
-      <p class="work-note">A few more pieces it felt wrong to leave out: profiles of local legends, documentaries exposing the harm vulnerable people face, a fun studio shoot and a doc all about beavers.</p>
+      <p class="work-note">A few more pieces it felt wrong to leave out: profiles of local legends, documentaries exposing the harm vulnerable people face, a fun studio shoot, the time I got to meet Greta Thunberg and a doc all about beavers.</p>
       <div class="video-grid" id="more-grid"></div>
     </div>
   </section>
@@ -842,6 +842,7 @@ var videos = {
     { headline: "The Disheartening Experience of Waiting for a Kidney", role: "Producer, Camera, Editor", views: "", award: "The Atlantic Editor's Pick", thumb: "/img/thumbs/kidney.jpg", link: "https://vimeo.com/176664703" },
     { headline: "Meet the Model Who Calls Herself a Real Life Bratz Doll", role: "Director, Editor", views: "", award: "", thumb: "/img/thumbs/bratz.jpg", link: "https://www.youtube.com/watch?v=WaF9iic-Wkw" },
     { headline: "We Asked Marie Kondo to Fold a Bag of Potato Chips...", role: "Producer, Camera, Editor", views: "2M+ Views", award: "", thumb: "/img/thumbs/kondo.jpg", link: "https://www.youtube.com/watch?v=3_ObiS4X7Go" },
+    { headline: "Greta Thunberg Says the Global Climate Strike Is 'Much Bigger' than Skipping School", role: "Producer, Editor", views: "", award: "", thumb: "/img/thumbs/greta.jpg", link: "https://www.youtube.com/watch?v=zbw91tCdC8Y" },
     { headline: "The Beaver Believers", role: "Post-Production Intern", views: "", award: "BANFF Film Festival Official Selection", thumb: "/img/thumbs/beaver-believers.jpg", link: "https://www.youtube.com/watch?v=FQbVxvYygvk" }
   ],
   remote: [
@@ -949,7 +950,7 @@ var YT_NOCC = '&cc_load_policy=0&iv_load_policy=3&enablejsapi=1&origin=' + encod
     { headline: "Rescue Dog Jumps Off Cliffs with His Dad", role: "Producer, Editor", views: "39M Views", award: "", thumb: "/img/thumbs/dodo-paco.jpg", link: "https://www.facebook.com/watch/?v=1513673102100693" }
   ].concat(pick(["Rescued Magpie"]));
   renderGrid('dodo-grid', dodo);
-  renderGrid('more-grid', pick(["Oldest Music Store","Oppenheimer","Gun Violence Killed","Waiting for a Kidney","Real Life Bratz","Marie Kondo","Beaver Believers"]));
+  renderGrid('more-grid', pick(["Oldest Music Store","Oppenheimer","Gun Violence Killed","Waiting for a Kidney","Real Life Bratz","Marie Kondo","Greta Thunberg","Beaver Believers"]));
   // Show the first 6, the rest on request
   ['outdoors-grid','more-grid'].forEach(function(id){
     var g = document.getElementById(id), cards = g ? g.children : [];
