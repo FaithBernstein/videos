@@ -559,6 +559,12 @@
     .hw-card:hover img{transform:scale(1.04);}
     .hw-title{font-family:'Playfair Display',serif;font-weight:900;font-size:22px;line-height:1.15;color:#14110e;margin-top:14px;}
     .hw-meta{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#6b5d4f;margin-top:6px;}
+    .hw-collage img[src*="coach"]{object-position:88% center;}
+    .hw-cta{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#14110e;margin-top:14px;padding-bottom:3px;border-bottom:1px solid #14110e;align-self:flex-start;transition:color .2s;}
+    .hw-cta span{display:inline-block;transition:transform .25s ease;}
+    .hw-card:hover .hw-cta{color:var(--amber);border-color:var(--amber);}
+    .hw-card:hover .hw-cta span{transform:translateX(4px);}
+    .hw-card:hover .hw-title{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;}
     .hw-card:focus-visible{outline:2px solid var(--amber);outline-offset:4px;}
 </style>
 <!-- Vercel Web Analytics (enable in the Vercel project's Analytics tab) -->
@@ -1324,7 +1330,7 @@ showPage('home');
     var pics = t.imgs.length > 1
       ? '<span class="hw-collage">' + t.imgs.map(function(src){ return '<img src="'+src+'" alt="" loading="lazy">'; }).join('') + '</span>'
       : '<span class="hw-single"><img src="'+t.imgs[0]+'" alt="" loading="lazy"></span>';
-    return '<button type="button" class="hw-card" data-open="'+t.id+'" aria-label="View '+esc(t.title)+'">'+pics+'<span class="hw-title">'+esc(t.title)+'</span><span class="hw-meta">'+esc(t.meta)+'</span></button>';
+    return '<button type="button" class="hw-card" data-open="'+t.id+'" aria-label="View '+esc(t.title)+'">'+pics+'<span class="hw-title">'+esc(t.title)+'</span><span class="hw-meta">'+esc(t.meta)+'</span><span class="hw-cta">View project <span aria-hidden="true">→</span></span></button>';
   }).join('');
   box.addEventListener('click', function(e){
     var b = e.target.closest('[data-open]'); if (!b) return;
