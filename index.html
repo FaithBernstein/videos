@@ -542,6 +542,16 @@
     .home-btn{font-family:'DM Mono',monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;background:#14110e;color:#faf4e8;border:1px solid #14110e;border-radius:999px;padding:12px 20px;cursor:pointer;}
     .home-btn.ghost{background:none;color:#14110e;}
     .home-btn:hover{opacity:.85;}
+    .race-section{padding-top:clamp(40px,5vw,72px)!important;padding-bottom:0!important;}
+    .race-note{margin:0 0 24px;max-width:760px;}
+    .race-set{display:grid;gap:clamp(10px,1.2vw,18px);max-width:1360px;}
+    .race-set img{width:100%;display:block;object-fit:cover;border-radius:2px;cursor:zoom-in;background:var(--cream-dark);}
+    .race-wide{aspect-ratio:2/1;object-position:center 40%;}
+    .race-shoes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.2vw,18px);}
+    .race-shoes img{aspect-ratio:16/10;}
+    .race-faces{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.2vw,18px);}
+    .race-faces img{aspect-ratio:4/5;}
+    @media(max-width:768px){.race-shoes{grid-template-columns:1fr}.race-faces{grid-template-columns:repeat(2,minmax(0,1fr))}.race-wide{aspect-ratio:3/2}}
     .ph-portraits-section{padding-top:clamp(40px,5vw,72px)!important;padding-bottom:clamp(24px,3vw,40px)!important;}
     .ph-portraits-note{max-width:760px;font-family:'Cormorant Garamond',serif;font-size:19px;line-height:1.5;color:#3d342b;margin:0 0 24px;}
     .ph-portraits{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(8px,1vw,14px);max-width:1360px;}
@@ -824,6 +834,28 @@
         </div>
       </div>
       <img src="/photography/swim.jpg" alt="Two swimmers wading into a sparkling mountain lake, backlit by the sun" loading="lazy" decoding="async" class="pg-wide">
+    </div>
+  </section>
+  <section class="race-section">
+    <div class="sig-label">Race day</div>
+    <p class="ph-portraits-note race-note">Seattle Marathon, 2026. I spent race morning along the waterfront with two cameras: one down at shoe level, one on a long lens for faces.</p>
+    <div class="race-set">
+      <img src="/photography/race/race-crowd.jpg" alt="Half marathoners in costumes and race shirts running along Puget Sound, ferries and the Olympics behind" loading="lazy" decoding="async" class="race-wide">
+      <div class="race-shoes">
+        <img src="/photography/race/shoes-1.jpg" alt="Ground-level view of runners' shoes mid-stride, a neon green shoe in the foreground" loading="lazy" decoding="async">
+        <img src="/photography/race/shoes-2.jpg" alt="Compression socks and racing shoes striding past at ground level" loading="lazy" decoding="async">
+        <img src="/photography/race/shoes-3.jpg" alt="Three runners' bright shoes at ground level, one in a pink tutu" loading="lazy" decoding="async">
+      </div>
+      <div class="race-faces">
+        <img src="/photography/race/runner-elite.jpg" alt="Elite marathoner in an orange singlet, close on her face mid-stride" loading="lazy" decoding="async">
+        <img src="/photography/race/runner-friends.jpg" alt="Two half marathoners grinning as they run side by side along the water" loading="lazy" decoding="async">
+        <img src="/photography/race/runner-rei.jpg" alt="Runner in a rust rain jacket and green beanie striding along the waterfront path" loading="lazy" decoding="async">
+        <img src="/photography/race/runner-cheer.jpg" alt="Runner in a blue singlet pointing to the sky as he passes the grain terminal" loading="lazy" decoding="async">
+        <img src="/photography/race/runner-ponytail.jpg" alt="Runner in pink, ponytail flying, looking out over the Sound" loading="lazy" decoding="async">
+        <img src="/photography/race/runner-smile.jpg" alt="Bearded marathoner in a hydration vest smiling with the Olympics behind him" loading="lazy" decoding="async">
+        <img src="/photography/race/runner-half.jpg" alt="Half marathoner in the race shirt, focused, with runners blurred behind her" loading="lazy" decoding="async">
+        <img src="/photography/race/runner-tank.jpg" alt="Marathoner in a white tank and backwards cap, staring down the course" loading="lazy" decoding="async">
+      </div>
     </div>
   </section>
   <section class="ph-portraits-section">
@@ -1378,7 +1410,7 @@ showPage('home');
 // ── Photography: lightbox + gentle fade-in ──
 (function(){
   var page = document.getElementById('photography-page'); if (!page) return;
-  var imgs = Array.prototype.slice.call(page.querySelectorAll('.ph-hero img, .photo-gallery img, .ph-portraits img, .ph-bleed img'));
+  var imgs = Array.prototype.slice.call(page.querySelectorAll('.ph-hero img, .photo-gallery img, .ph-portraits img, .race-set img, .ph-bleed img'));
   var lb = document.getElementById('ph-lightbox'), lbImg = lb.querySelector('img'), lbCap = lb.querySelector('figcaption'), cur = 0, lastFocus = null;
   function show(i){ cur = (i + imgs.length) % imgs.length; lbImg.src = imgs[cur].currentSrc || imgs[cur].src; lbImg.alt = imgs[cur].alt; lbCap.textContent = imgs[cur].alt; }
   function open(i){ lastFocus = document.activeElement; show(i); lb.hidden = false; document.body.style.overflow = 'hidden'; lb.querySelector('.ph-lb-close').focus(); }
