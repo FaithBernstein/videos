@@ -327,6 +327,8 @@
     .vband-close{font-family:'DM Mono',monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#3d342b;background:transparent;border:1px solid #b5aca3;border-radius:999px;padding:10px 18px;cursor:pointer;}
     .vband-close:hover{border-color:var(--amber-text);color:var(--amber-text);}
     .home-expand .vband-hint,.home-expand .vband-end{display:none;}
+    #field-page .feat-a{display:none;}
+    .home-expand #endurance-grid > :first-child{display:none;}
     .work-sec.open .vband-body{display:block;animation:premIn .45s ease;}
     #field-page .work-sec{margin-bottom:0;scroll-margin-top:90px;}
     #field-page .work-sec > .vband-body > .sig-label, #field-page .work-sec > .vband-body > .sig > .sig-label{display:none;}
@@ -986,7 +988,7 @@ var YT_NOCC = '&cc_load_policy=0&iv_load_policy=3&enablejsapi=1&origin=' + encod
   var all = videos.field.concat(videos.remote, extra);
   function pick(keys){ return keys.map(function(k){ var f = all.filter(function(v){ return v.headline.indexOf(k) > -1; })[0]; return f; }).filter(Boolean); }
   all.push({ headline: "Once Unable to Walk, She's Now Running the New York City Marathon", role: "Producer, Editor", views: "", award: "", thumb: "/img/thumbs/shaunta-mae.jpg", link: "https://www.youtube.com/watch?v=2jlyqMVNW5M" });
-  renderGrid('endurance-grid', pick(["Appalachian Trail","Greatest Comeback","Once Unable to Walk","Last Runner","Record-Breaking: 2 Women","11-Year-Old Amputee"]));
+  renderGrid('endurance-grid', pick(["Ultramarathon History in 56","Appalachian Trail","Greatest Comeback","Once Unable to Walk","Last Runner","Record-Breaking: 2 Women","11-Year-Old Amputee"]));
   renderGrid('outdoors-grid', pick(["Chris Cooper","Ali Truwit","Black-Owned Coffee","Black Skydiver","All Bodies on Bikes","Trans and Nonbinary","Indigenous Basketball","National Park Rangers","High Diving","Ultra-Rare Dwarfism"]));
   var dodo = [
     { headline: "Squirrel's Been Visiting Her Human Mom for Almost a Decade", role: "Producer, Editor", views: "79M Views", award: "", thumb: "/img/thumbs/dodo-squirrel.jpg", link: "https://www.facebook.com/watch/?v=1695205090560470" },
