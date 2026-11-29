@@ -570,6 +570,12 @@
     .pg-gear{display:grid;grid-template-columns:2fr 4.5fr;gap:clamp(10px,1.2vw,18px);}
     .pg-gear img{height:100%;object-fit:cover;}
     @media(max-width:768px){.pg-gear{grid-template-columns:1fr}}
+    .work-intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:48px;align-items:center;margin-bottom:8px;}
+    .work-intro .section-desc{margin:0;}
+    .work-bts{margin:0;}
+    .work-bts img{width:100%;aspect-ratio:1;object-fit:cover;display:block;border-radius:2px;}
+    .work-bts figcaption{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#6b5d4f;margin-top:8px;}
+    @media(max-width:768px){.work-intro{grid-template-columns:1fr;gap:20px}.work-bts{max-width:320px}}
 </style>
 <!-- Vercel Web Analytics (enable in the Vercel project's Analytics tab) -->
 <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
@@ -681,7 +687,10 @@
       <path d="M73 95 C88 82 104 74 121 72" stroke="#8a4a2a" stroke-width="0.9" stroke-linecap="round"/>
       <path d="M73 70 C88 58 103 51 119 50" stroke="#8a4a2a" stroke-width="0.9" stroke-linecap="round"/>
     </svg>
-    <p class="section-desc">I produce stories in the field, in the studio and remotely, from pitch through final cut. On location, I'm often behind a camera myself or working closely with a DP, and I make sure every subject feels safe, supported and heard. I also handle the parts of production people don't always see, like booking crews, getting permits, wrangling talent and travel, and coming up with a plan B when the weather doesn't cooperate.</p>
+    <div class="work-intro">
+  <p class="section-desc">I produce stories in the field, in the studio and remotely, from pitch through final cut. On location, I'm often behind a camera myself or working closely with a DP, and I make sure every subject feels safe, supported and heard. I also handle the parts of production people don't always see, like booking crews, getting permits, wrangling talent and travel, and coming up with a plan B when the weather doesn't cooperate.</p>
+      <figure class="work-bts"><img src="/img/bts/central-park.jpg" alt="Faith and a second shooter filming Chris Cooper in Central Park" loading="lazy"><figcaption>On set with Chris Cooper in Central Park</figcaption></figure>
+    </div>
     <div class="work-jump" role="navigation" aria-label="Sections">
       <a href="#sec-endurance">Running &amp; Endurance</a><a href="#sec-brand">Brand work</a><a href="#sec-campaigns">Signature campaigns</a><a href="#sec-outdoors">Outdoors &amp; people</a><a href="#sec-dodo">The Dodo</a><a href="#sec-more">More stories</a>
     </div>
